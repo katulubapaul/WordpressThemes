@@ -9,8 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$kp_related = kp_related_query( 3 );
-if ( ! $kp_related->have_posts() ) {
+$nkora_related = nkora_related_query( 3 );
+if ( ! $nkora_related->have_posts() ) {
 	return;
 }
 ?>
@@ -21,8 +21,8 @@ if ( ! $kp_related->have_posts() ) {
 		</div>
 		<div class="grid grid--3">
 			<?php
-			while ( $kp_related->have_posts() ) {
-				$kp_related->the_post();
+			while ( $nkora_related->have_posts() ) {
+				$nkora_related->the_post();
 				get_template_part( 'template-parts/card' );
 			}
 			wp_reset_postdata();

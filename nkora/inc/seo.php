@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-function kp_seo_plugin_active() {
+function nkora_seo_plugin_active() {
 	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' );
 }
 
@@ -23,7 +23,7 @@ function kp_seo_plugin_active() {
  *
  * @return string
  */
-function kp_meta_description() {
+function nkora_meta_description() {
 	if ( is_singular() ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
@@ -46,19 +46,19 @@ function kp_meta_description() {
 /**
  * Print description, Open Graph and Twitter tags.
  */
-function kp_meta_tags() {
-	if ( kp_seo_plugin_active() || is_404() ) {
+function nkora_meta_tags() {
+	if ( nkora_seo_plugin_active() || is_404() ) {
 		return;
 	}
 
-	$desc  = kp_meta_description();
+	$desc  = nkora_meta_description();
 	$title = wp_get_document_title();
 	$url   = is_singular() ? get_permalink() : ( ( is_home() || is_archive() ) ? get_pagenum_link( 1 ) : home_url( '/' ) );
 	$type  = is_singular( 'post' ) ? 'article' : 'website';
 	$image = '';
 
 	if ( is_singular() && has_post_thumbnail() ) {
-		$src   = wp_get_attachment_image_src( get_post_thumbnail_id(), 'kp-hero' );
+		$src   = wp_get_attachment_image_src( get_post_thumbnail_id(), 'nkora-hero' );
 		$image = $src ? $src[0] : '';
 	}
 
@@ -80,29 +80,29 @@ function kp_meta_tags() {
 	}
 	echo '<meta name="twitter:card" content="' . esc_attr( $image ? 'summary_large_image' : 'summary' ) . '">' . "\n";
 }
-add_action( 'wp_head', 'kp_meta_tags', 3 );
+add_action( 'wp_head', 'nkora_meta_tags', 3 );
 
 /**
  * Print one JSON-LD block.
  *
  * @param array $data Schema data.
  */
-function kp_print_jsonld( $data ) {
+function nkora_print_jsonld( $data ) {
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encoded with HEX_TAG.
 }
 
 /**
  * Structured data: WebSite, Person, BlogPosting, BreadcrumbList.
  */
-function kp_structured_data() {
-	if ( kp_seo_plugin_active() ) {
+function nkora_structured_data() {
+	if ( nkora_seo_plugin_active() ) {
 		return;
 	}
 
 	$site_url = home_url( '/' );
 	$same_as  = array();
-	foreach ( array_keys( kp_social_networks() ) as $key ) {
-		$link = kp_opt( 'social_' . $key );
+	foreach ( array_keys( nkora_social_networks() ) as $key ) {
+		$link = nkora_opt( 'social_' . $key );
 		if ( $link ) {
 			$same_as[] = esc_url_raw( $link );
 		}
@@ -110,16 +110,19 @@ function kp_structured_data() {
 	$person = array(
 		'@type'    => 'Person',
 		'@id'      => $site_url . '#author',
-		'name'     => kp_opt( 'author_name' ),
-		'jobTitle' => kp_opt( 'author_role' ),
+		'name'     => nkora_author( 'name' ),
+		'jobTitle' => nkora_author( 'role' ),
 		'url'      => $site_url,
 	);
+	if ( '' === $person['jobTitle'] ) {
+		unset( $person['jobTitle'] );
+	}
 	if ( $same_as ) {
 		$person['sameAs'] = $same_as;
 	}
 
 	if ( is_front_page() ) {
-		kp_print_jsonld(
+		nkora_print_jsonld(
 			array(
 				'@context'        => 'https://schema.org',
 				'@type'           => 'WebSite',
@@ -135,19 +138,19 @@ function kp_structured_data() {
 				),
 			)
 		);
-		kp_print_jsonld( array_merge( array( '@context' => 'https://schema.org' ), $person ) );
+		nkora_print_jsonld( array_merge( array( '@context' => 'https://schema.org' ), $person ) );
 	}
 
 	if ( is_singular( 'post' ) ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
-			$cat    = kp_primary_category( $post );
+			$cat    = nkora_primary_category( $post );
 			$schema = array(
 				'@context'         => 'https://schema.org',
 				'@type'            => 'BlogPosting',
 				'mainEntityOfPage' => get_permalink( $post ),
 				'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
-				'description'      => kp_meta_description(),
+				'description'      => nkora_meta_description(),
 				'datePublished'    => get_the_date( DATE_W3C, $post ),
 				'dateModified'     => get_the_modified_date( DATE_W3C, $post ),
 				'wordCount'        => str_word_count( wp_strip_all_tags( $post->post_content ) ),
@@ -168,11 +171,11 @@ function kp_structured_data() {
 					$schema['image'] = array( $src[0] );
 				}
 			}
-			kp_print_jsonld( $schema );
+			nkora_print_jsonld( $schema );
 		}
 	}
 
-	$items = kp_breadcrumb_items();
+	$items = nkora_breadcrumb_items();
 	if ( count( $items ) > 1 ) {
 		$list = array();
 		foreach ( $items as $i => $item ) {
@@ -186,7 +189,7 @@ function kp_structured_data() {
 			}
 			$list[] = $entry;
 		}
-		kp_print_jsonld(
+		nkora_print_jsonld(
 			array(
 				'@context'        => 'https://schema.org',
 				'@type'           => 'BreadcrumbList',
@@ -195,4 +198,4 @@ function kp_structured_data() {
 		);
 	}
 }
-add_action( 'wp_head', 'kp_structured_data', 20 );
+add_action( 'wp_head', 'nkora_structured_data', 20 );

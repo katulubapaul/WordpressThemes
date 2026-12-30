@@ -1,75 +1,75 @@
 /* Block editor styles: mirror the front-end typography. */
 body {
-	--kp-bg: #fbfbf9;
-	--kp-surface: #ffffff;
-	--kp-surface-2: #f3f3ee;
-	--kp-text: #15171a;
-	--kp-muted: #5b6370;
-	--kp-border: #e4e4dd;
-	--kp-accent: #2447c7;
-	--kp-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
-	--kp-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--kp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-	font-family: var(--kp-serif);
+	--nkora-bg: #fbfbf9;
+	--nkora-surface: #ffffff;
+	--nkora-surface-2: #f3f3ee;
+	--nkora-text: #15171a;
+	--nkora-muted: #5b6370;
+	--nkora-border: #e4e4dd;
+	--nkora-accent: #2447c7;
+	--nkora-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+	--nkora-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--nkora-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-family: var(--nkora-serif);
 	font-size: 1.1875rem;
 	line-height: 1.75;
-	color: var(--kp-text);
-	background: var(--kp-bg);
+	color: var(--nkora-text);
+	background: var(--nkora-bg);
 }
 
 .editor-styles-wrapper h1,
 .editor-styles-wrapper h2,
 .editor-styles-wrapper h3,
 .editor-styles-wrapper h4 {
-	font-family: var(--kp-serif);
+	font-family: var(--nkora-serif);
 	font-weight: 600;
 	line-height: 1.15;
 	letter-spacing: -0.015em;
-	color: var(--kp-text);
+	color: var(--nkora-text);
 }
 
 .editor-styles-wrapper h2 { font-size: 1.85em; }
 .editor-styles-wrapper h3 { font-size: 1.4em; }
-.editor-styles-wrapper a { color: var(--kp-accent); }
+.editor-styles-wrapper a { color: var(--nkora-accent); }
 
 .editor-styles-wrapper blockquote,
 .editor-styles-wrapper .wp-block-quote {
 	padding-left: 1.5em;
 	font-style: italic;
-	border-left: 3px solid var(--kp-accent);
+	border-left: 3px solid var(--nkora-accent);
 }
 
 .editor-styles-wrapper pre,
 .editor-styles-wrapper .wp-block-code {
 	padding: 1.1rem 1.25rem;
-	font-family: var(--kp-mono);
+	font-family: var(--nkora-mono);
 	font-size: 0.875rem;
-	background: var(--kp-surface-2);
-	border: 1px solid var(--kp-border);
+	background: var(--nkora-surface-2);
+	border: 1px solid var(--nkora-border);
 	border-radius: 12px;
 }
 
 .editor-styles-wrapper :not(pre) > code {
 	padding: 0.15em 0.4em;
-	font-family: var(--kp-mono);
+	font-family: var(--nkora-mono);
 	font-size: 0.85em;
-	background: var(--kp-surface-2);
-	border: 1px solid var(--kp-border);
+	background: var(--nkora-surface-2);
+	border: 1px solid var(--nkora-border);
 	border-radius: 6px;
 }
 
 .editor-styles-wrapper figcaption {
-	font-family: var(--kp-sans);
+	font-family: var(--nkora-sans);
 	font-size: 0.8125rem;
 	text-align: center;
-	color: var(--kp-muted);
+	color: var(--nkora-muted);
 }
 
 .editor-styles-wrapper .wp-block-table th,
 .editor-styles-wrapper .wp-block-table td {
 	padding: 0.7rem 0.9rem;
-	border-color: var(--kp-border);
-	font-family: var(--kp-sans);
+	border-color: var(--nkora-border);
+	font-family: var(--nkora-sans);
 	font-size: 0.9375rem;
 }
 

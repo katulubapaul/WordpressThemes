@@ -30,7 +30,7 @@ get_template_part(
 				}
 				?>
 			</div>
-			<?php kp_pagination(); ?>
+			<?php nkora_pagination(); ?>
 		<?php else : ?>
 			<?php get_template_part( 'template-parts/content', 'none' ); ?>
 		<?php endif; ?>

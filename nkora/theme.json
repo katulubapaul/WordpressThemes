@@ -10,12 +10,12 @@
       "defaultGradients": false,
       "gradients": [],
       "palette": [
-        { "slug": "ink", "name": "Ink", "color": "var(--kp-text)" },
-        { "slug": "muted", "name": "Muted", "color": "var(--kp-muted)" },
-        { "slug": "background", "name": "Background", "color": "var(--kp-bg)" },
-        { "slug": "surface", "name": "Surface", "color": "var(--kp-surface-2)" },
-        { "slug": "border", "name": "Border", "color": "var(--kp-border)" },
-        { "slug": "accent", "name": "Accent", "color": "var(--kp-accent)" }
+        { "slug": "ink", "name": "Ink", "color": "var(--nkora-text)" },
+        { "slug": "muted", "name": "Muted", "color": "var(--nkora-muted)" },
+        { "slug": "background", "name": "Background", "color": "var(--nkora-bg)" },
+        { "slug": "surface", "name": "Surface", "color": "var(--nkora-surface-2)" },
+        { "slug": "border", "name": "Border", "color": "var(--nkora-border)" },
+        { "slug": "accent", "name": "Accent", "color": "var(--nkora-accent)" }
       ]
     },
     "typography": {

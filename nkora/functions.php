@@ -9,11 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.0.0' );
-define( 'KP_DIR', get_template_directory() );
-define( 'KP_URI', get_template_directory_uri() );
+define( 'NKORA_VERSION', '1.0.0' );
+define( 'NKORA_DIR', get_template_directory() );
+define( 'NKORA_URI', get_template_directory_uri() );
 
-$kp_includes = array(
+$nkora_includes = array(
 	'options',
 	'icons',
 	'setup',
@@ -27,7 +27,7 @@ $kp_includes = array(
 	'activation',
 );
 
-foreach ( $kp_includes as $kp_file ) {
-	require_once KP_DIR . '/inc/' . $kp_file . '.php';
+foreach ( $nkora_includes as $nkora_file ) {
+	require_once NKORA_DIR . '/inc/' . $nkora_file . '.php';
 }
-unset( $kp_includes, $kp_file );
+unset( $nkora_includes, $nkora_file );

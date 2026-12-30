@@ -16,11 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $status Status value.
  * @param string $anchor Fragment without #.
  */
-function kp_form_redirect( $param, $status, $anchor ) {
+function nkora_form_redirect( $param, $status, $anchor ) {
 	$referer = wp_get_referer();
 	$url     = $referer ? $referer : home_url( '/' );
 	$url     = strtok( $url, '#' );
-	$url     = remove_query_arg( array( 'kp_nl', 'kp_contact' ), $url );
+	$url     = remove_query_arg( array( 'nkora_nl', 'nkora_contact' ), $url );
 	$url     = add_query_arg( $param, $status, $url ) . '#' . $anchor;
 	wp_safe_redirect( $url );
 	exit;
@@ -33,9 +33,9 @@ function kp_form_redirect( $param, $status, $anchor ) {
  * @param int    $seconds Window.
  * @return bool True when the request is allowed.
  */
-function kp_throttle( $action, $seconds ) {
+function nkora_throttle( $action, $seconds ) {
 	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
-	$key = 'kp_rl_' . md5( $action . '|' . $ip );
+	$key = 'nkora_rl_' . md5( $action . '|' . $ip );
 	if ( get_transient( $key ) ) {
 		return false;
 	}
@@ -46,74 +46,74 @@ function kp_throttle( $action, $seconds ) {
 /**
  * Handle a newsletter sign-up stored locally.
  */
-function kp_handle_newsletter() {
-	$nonce = isset( $_POST['kp_nl_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['kp_nl_nonce'] ) ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'kp_newsletter' ) ) {
-		kp_form_redirect( 'kp_nl', 'error', 'newsletter' );
+function nkora_handle_newsletter() {
+	$nonce = isset( $_POST['nkora_nl_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nkora_nl_nonce'] ) ) : '';
+	if ( ! wp_verify_nonce( $nonce, 'nkora_newsletter' ) ) {
+		nkora_form_redirect( 'nkora_nl', 'error', 'newsletter' );
 	}
 
 	// Honeypot: bots fill hidden fields. Pretend success.
-	if ( ! empty( $_POST['kp_website'] ) ) {
-		kp_form_redirect( 'kp_nl', 'ok', 'newsletter' );
+	if ( ! empty( $_POST['nkora_website'] ) ) {
+		nkora_form_redirect( 'nkora_nl', 'ok', 'newsletter' );
 	}
 
 	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 	if ( ! is_email( $email ) ) {
-		kp_form_redirect( 'kp_nl', 'invalid', 'newsletter' );
+		nkora_form_redirect( 'nkora_nl', 'invalid', 'newsletter' );
 	}
-	if ( ! kp_throttle( 'newsletter', 20 ) ) {
-		kp_form_redirect( 'kp_nl', 'wait', 'newsletter' );
+	if ( ! nkora_throttle( 'newsletter', 20 ) ) {
+		nkora_form_redirect( 'nkora_nl', 'wait', 'newsletter' );
 	}
 
-	$subs = get_option( 'kp_subscribers', array() );
+	$subs = get_option( 'nkora_subscribers', array() );
 	$subs = is_array( $subs ) ? $subs : array();
 	$key  = strtolower( $email );
 
 	if ( isset( $subs[ $key ] ) ) {
-		kp_form_redirect( 'kp_nl', 'ok', 'newsletter' );
+		nkora_form_redirect( 'nkora_nl', 'ok', 'newsletter' );
 	}
 
 	$subs[ $key ] = time();
-	update_option( 'kp_subscribers', $subs, false );
+	update_option( 'nkora_subscribers', $subs, false );
 
 	/**
 	 * Fires after a visitor subscribes. Hook your email provider here.
 	 *
 	 * @param string $email Subscriber email.
 	 */
-	do_action( 'kp_newsletter_subscribed', $email );
+	do_action( 'nkora_newsletter_subscribed', $email );
 
-	kp_form_redirect( 'kp_nl', 'ok', 'newsletter' );
+	nkora_form_redirect( 'nkora_nl', 'ok', 'newsletter' );
 }
-add_action( 'admin_post_nopriv_kp_newsletter', 'kp_handle_newsletter' );
-add_action( 'admin_post_kp_newsletter', 'kp_handle_newsletter' );
+add_action( 'admin_post_nopriv_nkora_newsletter', 'nkora_handle_newsletter' );
+add_action( 'admin_post_nkora_newsletter', 'nkora_handle_newsletter' );
 
 /**
  * Handle the contact form.
  */
-function kp_handle_contact() {
-	$nonce = isset( $_POST['kp_contact_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['kp_contact_nonce'] ) ) : '';
-	if ( ! wp_verify_nonce( $nonce, 'kp_contact' ) ) {
-		kp_form_redirect( 'kp_contact', 'error', 'contact-form' );
+function nkora_handle_contact() {
+	$nonce = isset( $_POST['nkora_contact_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nkora_contact_nonce'] ) ) : '';
+	if ( ! wp_verify_nonce( $nonce, 'nkora_contact' ) ) {
+		nkora_form_redirect( 'nkora_contact', 'error', 'contact-form' );
 	}
-	if ( ! empty( $_POST['kp_website'] ) ) {
-		kp_form_redirect( 'kp_contact', 'ok', 'contact-form' );
+	if ( ! empty( $_POST['nkora_website'] ) ) {
+		nkora_form_redirect( 'nkora_contact', 'ok', 'contact-form' );
 	}
 
-	$name    = isset( $_POST['kp_name'] ) ? sanitize_text_field( wp_unslash( $_POST['kp_name'] ) ) : '';
-	$email   = isset( $_POST['kp_email'] ) ? sanitize_email( wp_unslash( $_POST['kp_email'] ) ) : '';
-	$subject = isset( $_POST['kp_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['kp_subject'] ) ) : '';
-	$message = isset( $_POST['kp_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['kp_message'] ) ) : '';
+	$name    = isset( $_POST['nkora_name'] ) ? sanitize_text_field( wp_unslash( $_POST['nkora_name'] ) ) : '';
+	$email   = isset( $_POST['nkora_email'] ) ? sanitize_email( wp_unslash( $_POST['nkora_email'] ) ) : '';
+	$subject = isset( $_POST['nkora_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['nkora_subject'] ) ) : '';
+	$message = isset( $_POST['nkora_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['nkora_message'] ) ) : '';
 
 	$name    = mb_substr( $name, 0, 100 );
 	$subject = mb_substr( $subject, 0, 150 );
 	$message = mb_substr( $message, 0, 5000 );
 
 	if ( '' === $name || ! is_email( $email ) || mb_strlen( $message ) < 10 ) {
-		kp_form_redirect( 'kp_contact', 'invalid', 'contact-form' );
+		nkora_form_redirect( 'nkora_contact', 'invalid', 'contact-form' );
 	}
-	if ( ! kp_throttle( 'contact', 60 ) ) {
-		kp_form_redirect( 'kp_contact', 'wait', 'contact-form' );
+	if ( ! nkora_throttle( 'contact', 60 ) ) {
+		nkora_form_redirect( 'nkora_contact', 'wait', 'contact-form' );
 	}
 
 	$site    = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
@@ -123,12 +123,12 @@ function kp_handle_contact() {
 	$body    = sprintf( "%s <%s>\n\n%s\n", $name, $email, $message );
 	$headers = array( 'Reply-To: ' . str_replace( array( "\r", "\n", ',', '<', '>' ), '', $name ) . ' <' . $email . '>' );
 
-	$sent = wp_mail( kp_contact_email(), $title, $body, $headers );
+	$sent = wp_mail( nkora_contact_email(), $title, $body, $headers );
 
-	kp_form_redirect( 'kp_contact', $sent ? 'ok' : 'failed', 'contact-form' );
+	nkora_form_redirect( 'nkora_contact', $sent ? 'ok' : 'failed', 'contact-form' );
 }
-add_action( 'admin_post_nopriv_kp_contact', 'kp_handle_contact' );
-add_action( 'admin_post_kp_contact', 'kp_handle_contact' );
+add_action( 'admin_post_nopriv_nkora_contact', 'nkora_handle_contact' );
+add_action( 'admin_post_nkora_contact', 'nkora_handle_contact' );
 
 /**
  * Print a status notice for a form.
@@ -136,7 +136,7 @@ add_action( 'admin_post_kp_contact', 'kp_handle_contact' );
  * @param string $param    Query arg.
  * @param array  $messages Map of status => array( class, message ).
  */
-function kp_form_notice( $param, $messages ) {
+function nkora_form_notice( $param, $messages ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only, whitelisted below.
 	$status = isset( $_GET[ $param ] ) ? sanitize_key( wp_unslash( $_GET[ $param ] ) ) : '';
 	if ( '' === $status || ! isset( $messages[ $status ] ) ) {
@@ -152,28 +152,28 @@ function kp_form_notice( $param, $messages ) {
 /**
  * Admin page: newsletter subscribers.
  */
-function kp_admin_menu() {
+function nkora_admin_menu() {
 	add_management_page(
 		__( 'Newsletter subscribers', 'nkora' ),
 		__( 'Newsletter subscribers', 'nkora' ),
 		'manage_options',
-		'kp-subscribers',
-		'kp_subscribers_page'
+		'nkora-subscribers',
+		'nkora_subscribers_page'
 	);
 }
-add_action( 'admin_menu', 'kp_admin_menu' );
+add_action( 'admin_menu', 'nkora_admin_menu' );
 
 /**
  * Render the subscriber list.
  */
-function kp_subscribers_page() {
+function nkora_subscribers_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	$subs = get_option( 'kp_subscribers', array() );
+	$subs = get_option( 'nkora_subscribers', array() );
 	$subs = is_array( $subs ) ? $subs : array();
 	arsort( $subs );
-	$export = wp_nonce_url( admin_url( 'admin-post.php?action=kp_export_subscribers' ), 'kp_export_subscribers' );
+	$export = wp_nonce_url( admin_url( 'admin-post.php?action=nkora_export_subscribers' ), 'nkora_export_subscribers' );
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Newsletter subscribers', 'nkora' ); ?></h1>
@@ -198,13 +198,13 @@ function kp_subscribers_page() {
 /**
  * CSV export of subscribers.
  */
-function kp_export_subscribers() {
+function nkora_export_subscribers() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You do not have permission to do this.', 'nkora' ), 403 );
 	}
-	check_admin_referer( 'kp_export_subscribers' );
+	check_admin_referer( 'nkora_export_subscribers' );
 
-	$subs = get_option( 'kp_subscribers', array() );
+	$subs = get_option( 'nkora_subscribers', array() );
 	$subs = is_array( $subs ) ? $subs : array();
 
 	nocache_headers();
@@ -221,4 +221,4 @@ function kp_export_subscribers() {
 	fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 	exit;
 }
-add_action( 'admin_post_kp_export_subscribers', 'kp_export_subscribers' );
+add_action( 'admin_post_nkora_export_subscribers', 'nkora_export_subscribers' );

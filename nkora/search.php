@@ -7,26 +7,26 @@
 
 get_header();
 
-$kp_query = trim( get_search_query() );
+$nkora_query = trim( get_search_query() );
 global $wp_query;
 ?>
 
 <header class="page-header page-header--search">
 	<div class="container container--narrowish">
-		<?php kp_breadcrumbs(); ?>
+		<?php nkora_breadcrumbs(); ?>
 		<p class="eyebrow"><?php esc_html_e( 'Search', 'nkora' ); ?></p>
 		<h1 class="page-header__title">
 			<?php
-			if ( '' === $kp_query ) {
+			if ( '' === $nkora_query ) {
 				esc_html_e( 'Search the archive', 'nkora' );
 			} else {
 				/* translators: %s: search term. */
-				printf( esc_html__( 'Results for “%s”', 'nkora' ), esc_html( $kp_query ) );
+				printf( esc_html__( 'Results for “%s”', 'nkora' ), esc_html( $nkora_query ) );
 			}
 			?>
 		</h1>
 		<?php get_search_form(); ?>
-		<?php if ( '' !== $kp_query && have_posts() ) : ?>
+		<?php if ( '' !== $nkora_query && have_posts() ) : ?>
 			<p class="page-header__count">
 				<?php
 				/* translators: %s: number of results. */
@@ -39,7 +39,7 @@ global $wp_query;
 
 <section class="section section--tight">
 	<div class="container container--narrowish">
-		<?php if ( '' !== $kp_query && have_posts() ) : ?>
+		<?php if ( '' !== $nkora_query && have_posts() ) : ?>
 			<div class="list">
 				<?php
 				while ( have_posts() ) {
@@ -48,16 +48,16 @@ global $wp_query;
 				}
 				?>
 			</div>
-			<?php kp_pagination(); ?>
-		<?php elseif ( '' === $kp_query ) : ?>
+			<?php nkora_pagination(); ?>
+		<?php elseif ( '' === $nkora_query ) : ?>
 			<div class="empty">
 				<h2 class="empty__title"><?php esc_html_e( 'What are you looking for?', 'nkora' ); ?></h2>
 				<p><?php esc_html_e( 'Type a keyword above, or start from a topic.', 'nkora' ); ?></p>
-				<?php $kp_topics = kp_get_categories( array( 'number' => 8 ) ); ?>
-				<?php if ( $kp_topics ) : ?>
+				<?php $nkora_topics = nkora_get_categories( array( 'number' => 8 ) ); ?>
+				<?php if ( $nkora_topics ) : ?>
 					<ul class="filter__list empty__topics">
-						<?php foreach ( $kp_topics as $kp_topic ) : ?>
-							<li><a class="pill" href="<?php echo esc_url( get_category_link( $kp_topic ) ); ?>"><?php echo esc_html( $kp_topic->name ); ?></a></li>
+						<?php foreach ( $nkora_topics as $nkora_topic ) : ?>
+							<li><a class="pill" href="<?php echo esc_url( get_category_link( $nkora_topic ) ); ?>"><?php echo esc_html( $nkora_topic->name ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
