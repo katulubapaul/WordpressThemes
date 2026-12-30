@@ -12,12 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Register theme supports and menus.
  */
-function kp_setup() {
-	load_theme_textdomain( 'nkora', KP_DIR . '/languages' );
+function nkora_setup() {
+	load_theme_textdomain( 'nkora', NKORA_DIR . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_post_type_support( 'page', 'excerpt' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 	add_theme_support(
 		'custom-logo',
@@ -44,24 +45,24 @@ function kp_setup() {
 		)
 	);
 
-	add_image_size( 'kp-card', 800, 500, true );
-	add_image_size( 'kp-hero', 1600, 1000, true );
-	add_image_size( 'kp-thumb', 240, 240, true );
+	add_image_size( 'nkora-card', 800, 500, true );
+	add_image_size( 'nkora-hero', 1600, 1000, true );
+	add_image_size( 'nkora-thumb', 240, 240, true );
 }
-add_action( 'after_setup_theme', 'kp_setup' );
+add_action( 'after_setup_theme', 'nkora_setup' );
 
 /**
  * Content width for embeds.
  */
-function kp_content_width() {
+function nkora_content_width() {
 	$GLOBALS['content_width'] = 720;
 }
-add_action( 'after_setup_theme', 'kp_content_width', 0 );
+add_action( 'after_setup_theme', 'nkora_content_width', 0 );
 
 /**
  * Register widget areas.
  */
-function kp_widgets_init() {
+function nkora_widgets_init() {
 	$args = array(
 		'before_widget' => '<section id="%1$s" class="widget %2$s">',
 		'after_widget'  => '</section>',
@@ -100,7 +101,7 @@ function kp_widgets_init() {
 		)
 	);
 }
-add_action( 'widgets_init', 'kp_widgets_init' );
+add_action( 'widgets_init', 'nkora_widgets_init' );
 
 /**
  * Excerpt tweaks.
@@ -128,7 +129,7 @@ add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
  *
  * @param WP_Query $query Query.
  */
-function kp_pre_get_posts( $query ) {
+function nkora_pre_get_posts( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
@@ -142,7 +143,7 @@ function kp_pre_get_posts( $query ) {
 		}
 	}
 }
-add_action( 'pre_get_posts', 'kp_pre_get_posts' );
+add_action( 'pre_get_posts', 'nkora_pre_get_posts' );
 
 /**
  * Add useful body classes.
@@ -150,7 +151,7 @@ add_action( 'pre_get_posts', 'kp_pre_get_posts' );
  * @param string[] $classes Classes.
  * @return string[]
  */
-function kp_body_classes( $classes ) {
+function nkora_body_classes( $classes ) {
 	if ( is_singular( 'post' ) ) {
 		$classes[] = 'has-reading-progress';
 	}
@@ -159,26 +160,26 @@ function kp_body_classes( $classes ) {
 	}
 	return $classes;
 }
-add_filter( 'body_class', 'kp_body_classes' );
+add_filter( 'body_class', 'nkora_body_classes' );
 
 /**
  * Remove emoji scripts to reduce page weight.
  */
-function kp_trim_head() {
+function nkora_trim_head() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	remove_action( 'wp_head', 'wp_generator' );
 }
-add_action( 'init', 'kp_trim_head' );
+add_action( 'init', 'nkora_trim_head' );
 
 /**
  * Fallback primary menu when none is assigned.
  *
  * @param array $args Menu args.
  */
-function kp_fallback_menu( $args = array() ) {
+function nkora_fallback_menu( $args = array() ) {
 	$items = array();
-	$blog  = kp_blog_url();
+	$blog  = nkora_blog_url();
 
 	$items[ $blog ] = __( 'Articles', 'nkora' );
 

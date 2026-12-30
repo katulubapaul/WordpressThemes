@@ -30,11 +30,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</p>
 	<?php if ( is_search() ) : ?>
 		<?php get_search_form(); ?>
-		<?php $kp_topics = kp_get_categories( array( 'number' => 8 ) ); ?>
-		<?php if ( $kp_topics ) : ?>
+		<?php $nkora_topics = nkora_get_categories( array( 'number' => 8 ) ); ?>
+		<?php if ( $nkora_topics ) : ?>
 			<ul class="filter__list empty__topics">
-				<?php foreach ( $kp_topics as $kp_topic ) : ?>
-					<li><a class="pill" href="<?php echo esc_url( get_category_link( $kp_topic ) ); ?>"><?php echo esc_html( $kp_topic->name ); ?></a></li>
+				<?php foreach ( $nkora_topics as $nkora_topic ) : ?>
+					<li><a class="pill" href="<?php echo esc_url( get_category_link( $nkora_topic ) ); ?>"><?php echo esc_html( $nkora_topic->name ); ?></a></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>

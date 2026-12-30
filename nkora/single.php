@@ -10,16 +10,15 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 
-	$kp_content  = kp_article_content();
-	$kp_format   = get_post_format();
-	$kp_photo_id = (int) kp_opt( 'author_photo' );
+	$nkora_content  = nkora_article_content();
+	$nkora_format   = get_post_format();
 	?>
 	<article <?php post_class( 'article' ); ?> id="post-<?php the_ID(); ?>">
 
 		<header class="article__header">
 			<div class="container container--narrowish">
-				<?php kp_breadcrumbs(); ?>
-				<?php kp_category_label(); ?>
+				<?php nkora_breadcrumbs(); ?>
+				<?php nkora_category_label(); ?>
 				<h1 class="article__title"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
 					<p class="article__subtitle"><?php echo esc_html( get_the_excerpt() ); ?></p>
@@ -27,17 +26,11 @@ while ( have_posts() ) :
 
 				<div class="byline">
 					<div class="byline__avatar">
-						<?php
-						if ( $kp_photo_id ) {
-							echo wp_get_attachment_image( $kp_photo_id, 'kp-thumb', false, array( 'class' => 'avatar', 'alt' => '' ) );
-						} else {
-							echo get_avatar( get_the_author_meta( 'ID' ), 96, '', '' );
-						}
-						?>
+						<?php nkora_user_avatar( (int) get_the_author_meta( 'ID' ), 96 ); ?>
 					</div>
 					<div class="byline__text">
 						<span class="byline__name"><?php the_author_posts_link(); ?></span>
-						<?php kp_entry_meta( array( 'updated' => true ) ); ?>
+						<?php nkora_entry_meta( array( 'updated' => true ) ); ?>
 					</div>
 				</div>
 			</div>
@@ -45,7 +38,7 @@ while ( have_posts() ) :
 
 		<?php if ( has_post_thumbnail() ) : ?>
 			<figure class="article__media container">
-				<?php the_post_thumbnail( 'kp-hero', array( 'class' => 'kp-img', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
+				<?php the_post_thumbnail( 'nkora-hero', array( 'class' => 'nkora-img', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
 				<?php if ( get_the_post_thumbnail_caption() ) : ?>
 					<figcaption><?php echo esc_html( get_the_post_thumbnail_caption() ); ?></figcaption>
 				<?php endif; ?>
@@ -56,14 +49,14 @@ while ( have_posts() ) :
 			<div class="article__layout">
 				<aside class="article__rail" aria-label="<?php esc_attr_e( 'Article tools', 'nkora' ); ?>">
 					<div class="article__rail-inner">
-						<?php kp_render_toc(); ?>
-						<?php kp_share_links( 'share--rail' ); ?>
+						<?php nkora_render_toc(); ?>
+						<?php nkora_share_links( 'share--rail' ); ?>
 					</div>
 				</aside>
 
 				<div class="article__main">
-					<div class="prose entry-content<?php echo $kp_format ? ' format-' . esc_attr( $kp_format ) : ''; ?>">
-						<?php echo $kp_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content filters applied. ?>
+					<div class="prose entry-content<?php echo $nkora_format ? ' format-' . esc_attr( $nkora_format ) : ''; ?>">
+						<?php echo $nkora_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content filters applied. ?>
 						<?php
 						wp_link_pages(
 							array(
@@ -80,7 +73,7 @@ while ( have_posts() ) :
 						</div>
 					<?php endif; ?>
 
-					<?php kp_share_links( 'share--inline' ); ?>
+					<?php nkora_share_links( 'share--inline' ); ?>
 				</div>
 			</div>
 		</div>

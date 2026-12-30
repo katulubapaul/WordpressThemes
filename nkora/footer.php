@@ -19,8 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span class="brand__mark" aria-hidden="true"></span>
 					<span class="brand__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
-				<p><?php echo esc_html( kp_opt( 'footer_text' ) ); ?></p>
-				<?php kp_social_links( 'social--footer' ); ?>
+				<?php if ( nkora_footer_text() ) : ?>
+					<p><?php echo esc_html( nkora_footer_text() ); ?></p>
+				<?php endif; ?>
+				<?php nkora_social_links( 'social--footer' ); ?>
 			</div>
 
 			<div class="site-footer__col">
@@ -32,20 +34,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 						'container'      => false,
 						'menu_class'     => 'footer-menu',
 						'depth'          => 1,
-						'fallback_cb'    => 'kp_fallback_menu',
+						'fallback_cb'    => 'nkora_fallback_menu',
 					)
 				);
 				?>
 			</div>
 
-			<div class="site-footer__col">
-				<h2 class="widget__title"><?php esc_html_e( 'Topics', 'nkora' ); ?></h2>
-				<ul class="footer-menu">
-					<?php foreach ( array_slice( kp_get_categories(), 0, 8 ) as $kp_cat ) : ?>
-						<li><a href="<?php echo esc_url( get_category_link( $kp_cat ) ); ?>"><?php echo esc_html( $kp_cat->name ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
+			<?php $nkora_footer_cats = array_slice( nkora_get_categories(), 0, 8 ); ?>
+			<?php if ( $nkora_footer_cats ) : ?>
+				<div class="site-footer__col">
+					<h2 class="widget__title"><?php esc_html_e( 'Topics', 'nkora' ); ?></h2>
+					<ul class="footer-menu">
+						<?php foreach ( $nkora_footer_cats as $nkora_cat ) : ?>
+							<li><a href="<?php echo esc_url( get_category_link( $nkora_cat ) ); ?>"><?php echo esc_html( $nkora_cat->name ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
 
 			<?php if ( is_active_sidebar( 'footer-1' ) || is_active_sidebar( 'footer-2' ) ) : ?>
 				<div class="site-footer__col site-footer__widgets">
@@ -57,7 +62,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<div class="site-footer__bottom">
 			<p>
-				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( kp_opt( 'author_name' ) ); ?>.
+				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>.
 				<?php esc_html_e( 'All rights reserved.', 'nkora' ); ?>
 			</p>
 			<?php
@@ -76,7 +81,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </footer>
 
 <button type="button" class="to-top" data-to-top hidden>
-	<?php echo kp_icon( 'arrow-up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<?php echo nkora_icon( 'arrow-up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'nkora' ); ?></span>
 </button>
 

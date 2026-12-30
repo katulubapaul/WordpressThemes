@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'nkora' ); ?></a>
 
-<?php if ( is_singular( 'post' ) && '1' === kp_opt( 'show_progress' ) ) : ?>
+<?php if ( is_singular( 'post' ) && '1' === nkora_opt( 'show_progress' ) ) : ?>
 	<div class="progress" role="progressbar" aria-label="<?php esc_attr_e( 'Reading progress', 'nkora' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress__bar"></span></div>
 <?php endif; ?>
 
@@ -46,26 +46,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'container'      => false,
 					'menu_class'     => 'menu',
 					'depth'          => 2,
-					'fallback_cb'    => 'kp_fallback_menu',
+					'fallback_cb'    => 'nkora_fallback_menu',
 				)
 			);
 			?>
-			<a class="btn btn--small primary-nav__cta" href="<?php echo esc_url( home_url( '/#newsletter' ) ); ?>"><?php esc_html_e( 'Subscribe', 'nkora' ); ?></a>
+			<?php if ( '1' === nkora_opt( 'newsletter_show' ) ) : ?>
+				<a class="btn btn--small primary-nav__cta" href="<?php echo esc_url( home_url( '/#newsletter' ) ); ?>"><?php echo esc_html( nkora_opt( 'newsletter_button' ) ); ?></a>
+			<?php endif; ?>
 		</nav>
 
 		<div class="header-tools">
 			<button type="button" class="tool" data-search-toggle aria-expanded="false" aria-controls="search-panel">
-				<?php echo kp_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo nkora_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'nkora' ); ?></span>
 			</button>
 			<button type="button" class="tool" data-theme-toggle aria-pressed="false">
-				<span class="tool__moon"><?php echo kp_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-				<span class="tool__sun"><?php echo kp_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="tool__moon"><?php echo nkora_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="tool__sun"><?php echo nkora_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<span class="screen-reader-text" data-theme-label><?php esc_html_e( 'Toggle dark mode', 'nkora' ); ?></span>
 			</button>
 			<button type="button" class="tool tool--menu" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">
-				<span class="tool__open"><?php echo kp_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-				<span class="tool__close"><?php echo kp_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="tool__open"><?php echo nkora_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="tool__close"><?php echo nkora_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<span class="screen-reader-text" data-menu-label><?php esc_html_e( 'Open menu', 'nkora' ); ?></span>
 			</button>
 		</div>

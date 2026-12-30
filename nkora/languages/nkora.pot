@@ -1,0 +1,1110 @@
+# Copyright (C) 2026 Katuluba Paul
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-30T18:35:38+00:00\n"
+"Project-Id-Version: Nkora 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/nkora\n"
+"X-Domain: nkora\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Nkora"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://github.com/katulubapaul/WordpressThemes/tree/main/nkora"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Nkora is a minimalist, editorial blog theme for writers and publications on any topic. It has a reading-first article layout with a table of contents, light and dark modes, newsletter and contact forms, structured data, and block editor support. Everything is configured from the WordPress dashboard with no plugins required."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Katuluba Paul"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://github.com/katulubapaul"
+msgstr ""
+
+#: 404.php:13
+msgid "This page could not be found"
+msgstr ""
+
+#: 404.php:14
+msgid "The link may be broken, or the article may have moved. Try a search, or head back to the latest writing."
+msgstr ""
+
+#: 404.php:17
+msgid "Back to home"
+msgstr ""
+
+#: 404.php:18
+msgid "Browse articles"
+msgstr ""
+
+#: archive.php:14
+msgid "Archive"
+msgstr ""
+
+#: author.php:19
+msgid "Author"
+msgstr ""
+
+#: category.php:14
+msgid "Topic"
+msgstr ""
+
+#. translators: %s: number of comments.
+#: comments.php:22
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:42
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:29
+msgid "Explore"
+msgstr ""
+
+#: footer.php:46
+msgid "Topics"
+msgstr ""
+
+#: footer.php:66
+msgid "All rights reserved."
+msgstr ""
+
+#: footer.php:85
+msgid "Back to top"
+msgstr ""
+
+#: front-page.php:64
+msgid "Read latest articles"
+msgstr ""
+
+#: front-page.php:66
+msgid "About the author"
+msgstr ""
+
+#: front-page.php:74
+msgid "Featured article"
+msgstr ""
+
+#: front-page.php:90
+#: template-about.php:88
+msgid "Latest articles"
+msgstr ""
+
+#: front-page.php:91
+#: template-about.php:89
+msgid "All articles"
+msgstr ""
+
+#: front-page.php:113
+msgid "Explore by topic"
+msgstr ""
+
+#. translators: %s: number of articles.
+#: front-page.php:122
+#, php-format
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: front-page.php:143
+msgid "Recommended reading"
+msgstr ""
+
+#: front-page.php:144
+msgid "Editor’s picks"
+msgstr ""
+
+#: front-page.php:145
+msgid "Articles worth reading first if you are new here."
+msgstr ""
+
+#: header.php:22
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:25
+msgid "Reading progress"
+msgstr ""
+
+#: header.php:41
+#: inc/activation.php:246
+msgid "Primary"
+msgstr ""
+
+#: header.php:61
+#: inc/template-tags.php:357
+#: search.php:17
+#: searchform.php:18
+msgid "Search"
+msgstr ""
+
+#: header.php:66
+msgid "Toggle dark mode"
+msgstr ""
+
+#: header.php:71
+#: inc/enqueue.php:42
+msgid "Open menu"
+msgstr ""
+
+#: inc/activation.php:29
+#: inc/activation.php:30
+#: inc/activation.php:292
+msgid "Nkora Setup"
+msgstr ""
+
+#: inc/activation.php:53
+msgid "Nkora is active."
+msgstr ""
+
+#: inc/activation.php:54
+msgid "Optionally create starter pages, menus, and categories to get a complete site quickly."
+msgstr ""
+
+#: inc/activation.php:57
+msgid "Open Nkora Setup"
+msgstr ""
+
+#: inc/activation.php:58
+msgid "Dismiss"
+msgstr ""
+
+#: inc/activation.php:70
+#: inc/activation.php:218
+#: inc/forms.php:203
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: inc/activation.php:86
+msgid "About"
+msgstr ""
+
+#. Template Name of the theme
+#: inc/activation.php:87
+#: template-contact.php:3
+#: template-contact.php:16
+#: template-parts/legal.php:67
+msgid "Contact"
+msgstr ""
+
+#: inc/activation.php:88
+msgid "Privacy Policy"
+msgstr ""
+
+#: inc/activation.php:89
+msgid "Terms and Conditions"
+msgstr ""
+
+#. translators: %s: page title.
+#: inc/activation.php:114
+#, php-format
+msgid "Published the existing “%s” page."
+msgstr ""
+
+#. translators: %s: page title.
+#: inc/activation.php:117
+#, php-format
+msgid "“%s” already exists, left unchanged."
+msgstr ""
+
+#. translators: %s: page title.
+#: inc/activation.php:139
+#, php-format
+msgid "Created the “%s” page."
+msgstr ""
+
+#. translators: %s: menu location name.
+#: inc/activation.php:156
+#, php-format
+msgid "The %s location already has a menu, left unchanged."
+msgstr ""
+
+#. translators: 1: menu name, 2: location.
+#: inc/activation.php:191
+#, php-format
+msgid "Assigned the “%1$s” menu to the %2$s location."
+msgstr ""
+
+#: inc/activation.php:234
+#: inc/template-tags.php:320
+msgid "Home"
+msgstr ""
+
+#: inc/activation.php:235
+#: inc/setup.php:184
+#: inc/template-tags.php:35
+msgid "Articles"
+msgstr ""
+
+#: inc/activation.php:240
+msgid "Reading settings: “Home” is the homepage and “Articles” lists your posts."
+msgstr ""
+
+#: inc/activation.php:247
+#: inc/customizer.php:200
+msgid "Footer"
+msgstr ""
+
+#: inc/activation.php:248
+#: template-parts/legal.php:45
+msgid "Legal"
+msgstr ""
+
+#. translators: %s: category name.
+#: inc/activation.php:257
+#, php-format
+msgid "Category “%s” already exists."
+msgstr ""
+
+#. translators: %s: category name.
+#: inc/activation.php:262
+#, php-format
+msgid "Created category “%s”."
+msgstr ""
+
+#: inc/activation.php:267
+msgid "Nothing was selected, so nothing changed."
+msgstr ""
+
+#: inc/activation.php:293
+msgid "Nkora works without any setup. Use this screen to create starter content in one step. Existing pages, menus, and categories with the same names are never overwritten. You can run it again at any time."
+msgstr ""
+
+#: inc/activation.php:308
+msgid "Pages"
+msgstr ""
+
+#: inc/activation.php:309
+msgid "Create About, Contact, Privacy Policy, and Terms and Conditions pages"
+msgstr ""
+
+#: inc/activation.php:312
+msgid "Homepage"
+msgstr ""
+
+#: inc/activation.php:314
+msgid "Create “Home” and “Articles” pages and set them as the homepage and posts page"
+msgstr ""
+
+#: inc/activation.php:318
+msgid "Your site already uses a static homepage. Selecting this replaces your current Reading settings."
+msgstr ""
+
+#: inc/activation.php:320
+msgid "Recommended. The Nkora homepage layout appears either way; this gives your post archive its own page."
+msgstr ""
+
+#: inc/activation.php:327
+msgid "Menus"
+msgstr ""
+
+#: inc/activation.php:328
+msgid "Create Primary, Footer, and Legal menus for any empty menu location"
+msgstr ""
+
+#: inc/activation.php:331
+msgid "Categories"
+msgstr ""
+
+#: inc/activation.php:333
+msgid "Create these categories"
+msgstr ""
+
+#: inc/activation.php:334
+msgid ""
+"Travel | Places, routes, and practical tips\n"
+"Food | Recipes and restaurant notes\n"
+"Photography"
+msgstr ""
+
+#: inc/activation.php:335
+msgid "One category per line. Optionally add a description after a vertical bar: Name | Description. Descriptions appear on topic cards and category pages. Manage categories later under Posts → Categories."
+msgstr ""
+
+#: inc/activation.php:339
+msgid "Run setup"
+msgstr ""
+
+#: inc/activation.php:342
+msgid "Next steps"
+msgstr ""
+
+#: inc/activation.php:344
+msgid "Set your site title and tagline"
+msgstr ""
+
+#: inc/activation.php:344
+msgid "(used in the header, homepage, and footer)."
+msgstr ""
+
+#: inc/activation.php:345
+msgid "Fill in your user profile"
+msgstr ""
+
+#: inc/activation.php:345
+msgid "(display name and biography appear in author boxes)."
+msgstr ""
+
+#: inc/activation.php:346
+msgid "Customize Nkora"
+msgstr ""
+
+#: inc/activation.php:346
+msgid "(colours, homepage text, author profile, social links, newsletter)."
+msgstr ""
+
+#: inc/customizer.php:76
+msgid "Nkora Theme"
+msgstr ""
+
+#: inc/customizer.php:85
+msgid "Colours and behaviour"
+msgstr ""
+
+#: inc/customizer.php:92
+msgid "Default colour mode"
+msgstr ""
+
+#: inc/customizer.php:96
+msgid "Visitors can override this with the toggle in the header. Their choice is remembered."
+msgstr ""
+
+#: inc/customizer.php:98
+msgid "Follow device setting"
+msgstr ""
+
+#: inc/customizer.php:99
+msgid "Light"
+msgstr ""
+
+#: inc/customizer.php:100
+msgid "Dark"
+msgstr ""
+
+#: inc/customizer.php:111
+msgid "Accent colour (light mode)"
+msgstr ""
+
+#: inc/customizer.php:119
+msgid "Accent colour (dark mode)"
+msgstr ""
+
+#: inc/customizer.php:120
+msgid "Show reading progress bar on articles"
+msgstr ""
+
+#: inc/customizer.php:121
+msgid "Show table of contents on long articles"
+msgstr ""
+
+#: inc/customizer.php:127
+msgid "Homepage hero"
+msgstr ""
+
+#: inc/customizer.php:131
+msgid "Eyebrow text"
+msgstr ""
+
+#: inc/customizer.php:131
+msgid "Small line above the headline. Leave empty to use the site title."
+msgstr ""
+
+#: inc/customizer.php:132
+msgid "Headline"
+msgstr ""
+
+#: inc/customizer.php:132
+msgid "Leave empty to use the site tagline (Settings → General)."
+msgstr ""
+
+#: inc/customizer.php:133
+msgid "Introduction"
+msgstr ""
+
+#: inc/customizer.php:133
+msgid "Optional paragraph under the headline."
+msgstr ""
+
+#: inc/customizer.php:139
+msgid "Author profile"
+msgstr ""
+
+#: inc/customizer.php:140
+msgid "Describes the site owner on the About page, in the author box on their articles, and in structured data. Empty fields fall back to the owner’s user profile (Users → Profile)."
+msgstr ""
+
+#: inc/customizer.php:144
+#: template-contact.php:54
+msgid "Name"
+msgstr ""
+
+#: inc/customizer.php:145
+msgid "Role or title"
+msgstr ""
+
+#: inc/customizer.php:145
+msgid "For example: Software engineer and writer."
+msgstr ""
+
+#: inc/customizer.php:146
+msgid "Biography"
+msgstr ""
+
+#: inc/customizer.php:147
+msgid "Areas of expertise (one per line)"
+msgstr ""
+
+#: inc/customizer.php:155
+msgid "Profile photo"
+msgstr ""
+
+#: inc/customizer.php:161
+msgid "Social links and contact"
+msgstr ""
+
+#: inc/customizer.php:162
+msgid "Leave a field empty to hide that link."
+msgstr ""
+
+#. translators: %s: network name.
+#: inc/customizer.php:168
+#, php-format
+msgid "%s profile URL"
+msgstr ""
+
+#: inc/customizer.php:173
+msgid "Contact email"
+msgstr ""
+
+#: inc/customizer.php:176
+msgid "Receives contact form messages and is shown publicly. Defaults to the site admin email for the form only."
+msgstr ""
+
+#: inc/customizer.php:178
+msgid "Contact page introduction"
+msgstr ""
+
+#: inc/customizer.php:178
+msgid "Shown under the Contact page title. The page excerpt takes priority when set."
+msgstr ""
+
+#: inc/customizer.php:184
+#: template-parts/newsletter.php:25
+msgid "Newsletter"
+msgstr ""
+
+#: inc/customizer.php:185
+msgid "Paste the form action URL from Mailchimp, Buttondown, ConvertKit or similar to send sign-ups to your provider. Leave it empty to store sign-ups in WordPress (Tools → Newsletter subscribers)."
+msgstr ""
+
+#: inc/customizer.php:189
+msgid "Show the newsletter section and header button"
+msgstr ""
+
+#: inc/customizer.php:190
+msgid "Heading"
+msgstr ""
+
+#: inc/customizer.php:191
+msgid "Text"
+msgstr ""
+
+#: inc/customizer.php:192
+msgid "Button label"
+msgstr ""
+
+#: inc/customizer.php:193
+msgid "External form action URL (optional)"
+msgstr ""
+
+#: inc/customizer.php:194
+msgid "External email field name"
+msgstr ""
+
+#: inc/customizer.php:194
+msgid "For example EMAIL for Mailchimp, email for most others."
+msgstr ""
+
+#: inc/customizer.php:204
+msgid "Footer tagline"
+msgstr ""
+
+#: inc/customizer.php:204
+msgid "Leave empty to use the site tagline."
+msgstr ""
+
+#: inc/enqueue.php:40
+msgid "Link copied"
+msgstr ""
+
+#: inc/enqueue.php:41
+msgid "Press Ctrl+C to copy"
+msgstr ""
+
+#: inc/enqueue.php:43
+msgid "Close menu"
+msgstr ""
+
+#: inc/enqueue.php:44
+msgid "Switch to dark mode"
+msgstr ""
+
+#: inc/enqueue.php:45
+msgid "Switch to light mode"
+msgstr ""
+
+#: inc/forms.php:120
+msgid "New message"
+msgstr ""
+
+#. translators: 1: site name, 2: subject.
+#: inc/forms.php:122
+#, php-format
+msgid "[%1$s] %2$s"
+msgstr ""
+
+#: inc/forms.php:157
+#: inc/forms.php:158
+#: inc/forms.php:179
+msgid "Newsletter subscribers"
+msgstr ""
+
+#: inc/forms.php:180
+msgid "Sign-ups collected by the theme form when no external form action is set."
+msgstr ""
+
+#: inc/forms.php:182
+msgid "Export CSV"
+msgstr ""
+
+#: inc/forms.php:184
+#: inc/template-tags.php:414
+#: inc/template-tags.php:452
+#: template-contact.php:58
+#: template-contact.php:78
+msgid "Email"
+msgstr ""
+
+#: inc/forms.php:184
+msgid "Subscribed"
+msgstr ""
+
+#: inc/forms.php:192
+msgid "No subscribers yet."
+msgstr ""
+
+#: inc/meta-boxes.php:16
+msgid "Editor’s pick"
+msgstr ""
+
+#: inc/meta-boxes.php:32
+msgid "Show in “Editor’s picks” on the homepage"
+msgstr ""
+
+#: inc/options.php:40
+msgid "Get new articles by email."
+msgstr ""
+
+#: inc/options.php:41
+msgid "An occasional email when something new is published. No spam, and you can unsubscribe at any time."
+msgstr ""
+
+#: inc/options.php:44
+msgid "Subscribe"
+msgstr ""
+
+#: inc/setup.php:42
+msgid "Primary menu"
+msgstr ""
+
+#: inc/setup.php:43
+msgid "Footer menu"
+msgstr ""
+
+#: inc/setup.php:44
+msgid "Legal menu (footer bottom)"
+msgstr ""
+
+#: inc/setup.php:77
+msgid "Footer column 1"
+msgstr ""
+
+#: inc/setup.php:79
+msgid "Appears in the footer. Good for a short note, tags, or recent posts."
+msgstr ""
+
+#: inc/setup.php:87
+msgid "Footer column 2"
+msgstr ""
+
+#: inc/setup.php:89
+msgid "Appears in the footer next to column 1."
+msgstr ""
+
+#: inc/setup.php:97
+msgid "After article"
+msgstr ""
+
+#: inc/setup.php:99
+msgid "Appears below each article, before related posts."
+msgstr ""
+
+#. translators: %d: minutes.
+#: inc/template-tags.php:63
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php:141
+msgid "Updated"
+msgstr ""
+
+#: inc/template-tags.php:255
+msgid "Filter articles by topic"
+msgstr ""
+
+#: inc/template-tags.php:261
+msgid "All"
+msgstr ""
+
+#: inc/template-tags.php:295
+msgid "Previous page"
+msgstr ""
+
+#: inc/template-tags.php:296
+msgid "Next page"
+msgstr ""
+
+#: inc/template-tags.php:302
+msgid "Pagination"
+msgstr ""
+
+#: inc/template-tags.php:359
+msgid "Page not found"
+msgstr ""
+
+#: inc/template-tags.php:379
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/template-tags.php:455
+msgid "Share"
+msgstr ""
+
+#. translators: %s: network name.
+#: inc/template-tags.php:463
+#, php-format
+msgid "Share on %s"
+msgstr ""
+
+#: inc/template-tags.php:470
+msgid "Copy link"
+msgstr ""
+
+#: inc/toc.php:95
+msgid "On this page"
+msgstr ""
+
+#: inc/toc.php:96
+msgid "Table of contents"
+msgstr ""
+
+#: index.php:24
+msgid "Writing"
+msgstr ""
+
+#: search.php:21
+msgid "Search the archive"
+msgstr ""
+
+#. translators: %s: search term.
+#: search.php:24
+#, php-format
+msgid "Results for “%s”"
+msgstr ""
+
+#. translators: %s: number of results.
+#: search.php:33
+#, php-format
+msgid "%s article found"
+msgid_plural "%s articles found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:54
+msgid "What are you looking for?"
+msgstr ""
+
+#: search.php:55
+msgid "Type a keyword above, or start from a topic."
+msgstr ""
+
+#: searchform.php:14
+msgid "Search articles"
+msgstr ""
+
+#: searchform.php:16
+msgid "Search articles…"
+msgstr ""
+
+#: single.php:50
+msgid "Article tools"
+msgstr ""
+
+#: single.php:63
+msgid "Article pages"
+msgstr ""
+
+#: single.php:63
+msgid "Pages:"
+msgstr ""
+
+#: single.php:72
+msgid "Tags:"
+msgstr ""
+
+#. Template Name of the theme
+#: template-about.php:3
+msgid "About / Author"
+msgstr ""
+
+#: template-about.php:40
+msgid "Get in touch"
+msgstr ""
+
+#: template-about.php:64
+msgid "Areas of expertise"
+msgstr ""
+
+#: template-contact.php:25
+msgid "Send a message using the form below and you will get a reply as soon as possible."
+msgstr ""
+
+#: template-contact.php:40
+msgid "Thank you. Your message has been sent."
+msgstr ""
+
+#: template-contact.php:41
+msgid "Please fill in your name, a valid email, and a message of at least 10 characters."
+msgstr ""
+
+#: template-contact.php:42
+msgid "Please wait a minute before sending another message."
+msgstr ""
+
+#: template-contact.php:43
+msgid "The message could not be sent. Please try again later."
+msgstr ""
+
+#: template-contact.php:44
+#: template-parts/newsletter.php:37
+msgid "Something went wrong. Please reload the page and try again."
+msgstr ""
+
+#: template-contact.php:62
+msgid "Subject"
+msgstr ""
+
+#: template-contact.php:66
+msgid "Message"
+msgstr ""
+
+#: template-contact.php:69
+msgid "Send message"
+msgstr ""
+
+#: template-contact.php:81
+msgid "Elsewhere"
+msgstr ""
+
+#: template-parts/author-box.php:27
+msgid "Written by"
+msgstr ""
+
+#: template-parts/author-box.php:37
+msgid "More about the author"
+msgstr ""
+
+#: template-parts/author-box.php:39
+msgid "All articles by this author"
+msgstr ""
+
+#: template-parts/content-none.php:14
+msgid "No articles matched your search"
+msgstr ""
+
+#: template-parts/content-none.php:14
+msgid "Nothing published here yet"
+msgstr ""
+
+#: template-parts/content-none.php:19
+msgid "Check the spelling, try a broader term, or browse by topic."
+msgstr ""
+
+#. translators: %s: link to add a new post.
+#: template-parts/content-none.php:23
+#, php-format
+msgid "Ready to publish your first article? <a href=\"%s\">Get started</a>."
+msgstr ""
+
+#: template-parts/content-none.php:27
+msgid "New writing is on the way. Check back soon."
+msgstr ""
+
+#: template-parts/legal.php:21
+msgid "Information collected"
+msgstr ""
+
+#: template-parts/legal.php:21
+msgid "This website collects only what you choose to submit: your name, email address, and message when you use the contact form, your email address when you subscribe to the newsletter, and your name, email, and comment when you comment on an article. Standard server logs may record your IP address and browser details for security and diagnostics."
+msgstr ""
+
+#: template-parts/legal.php:22
+msgid "How information is used"
+msgstr ""
+
+#: template-parts/legal.php:22
+msgid "Messages are used to reply to you. Newsletter addresses are used only to send the newsletter. Comments are published according to the moderation settings of this site. Data is not sold to third parties."
+msgstr ""
+
+#: template-parts/legal.php:23
+msgid "Cookies and local storage"
+msgstr ""
+
+#: template-parts/legal.php:23
+msgid "The theme stores your light or dark mode preference in your browser’s local storage. WordPress may set cookies when you comment or log in. Plugins added to this site may set additional cookies."
+msgstr ""
+
+#: template-parts/legal.php:24
+msgid "Third-party services"
+msgstr ""
+
+#: template-parts/legal.php:24
+msgid "If the newsletter is delivered through an email provider, your address is processed by that provider under its own privacy policy. Share buttons open the respective social networks only when you click them."
+msgstr ""
+
+#: template-parts/legal.php:25
+msgid "Your rights"
+msgstr ""
+
+#: template-parts/legal.php:25
+msgid "You can ask to access, correct, or delete the personal data held about you, or unsubscribe from the newsletter at any time, by getting in touch using the details below."
+msgstr ""
+
+#: template-parts/legal.php:27
+msgid "This is starter text. Review it, adapt it to the plugins and services you use, and have it checked for the laws that apply to you before relying on it."
+msgstr ""
+
+#: template-parts/legal.php:30
+msgid "Acceptance of terms"
+msgstr ""
+
+#: template-parts/legal.php:30
+msgid "By accessing this website you agree to these terms. If you do not agree, please do not use the site."
+msgstr ""
+
+#: template-parts/legal.php:31
+msgid "Content and intellectual property"
+msgstr ""
+
+#: template-parts/legal.php:31
+msgid "Articles and images are the work of the site owner unless stated otherwise. You may quote short excerpts with a link to the original article. Reproducing complete articles requires written permission."
+msgstr ""
+
+#: template-parts/legal.php:32
+msgid "No professional advice"
+msgstr ""
+
+#: template-parts/legal.php:32
+msgid "Content is provided for education and information. Guidance in articles may not suit your situation. Seek qualified advice before making important personal, technical, or business decisions based on it."
+msgstr ""
+
+#: template-parts/legal.php:33
+msgid "Comments and conduct"
+msgstr ""
+
+#: template-parts/legal.php:33
+msgid "Comments must be lawful and respectful. Spam, abuse, and promotional content may be removed without notice."
+msgstr ""
+
+#: template-parts/legal.php:34
+msgid "Links to other sites"
+msgstr ""
+
+#: template-parts/legal.php:34
+msgid "Articles may link to external sites. They are outside the control of this website and are used at your own risk."
+msgstr ""
+
+#: template-parts/legal.php:35
+msgid "Limitation of liability"
+msgstr ""
+
+#: template-parts/legal.php:35
+msgid "The site and its content are provided “as is” without warranties of any kind. To the extent permitted by law, the owner is not liable for losses arising from use of the site or reliance on its content."
+msgstr ""
+
+#: template-parts/legal.php:36
+msgid "Changes"
+msgstr ""
+
+#: template-parts/legal.php:36
+msgid "These terms may be updated from time to time. The date of the last update appears on this page."
+msgstr ""
+
+#: template-parts/legal.php:38
+msgid "This is starter text. Review it and have it checked for the laws that apply to you before relying on it."
+msgstr ""
+
+#. translators: %s: date.
+#: template-parts/legal.php:50
+#, php-format
+msgid "Last updated %s"
+msgstr ""
+
+#: template-parts/legal.php:61
+msgid "Add content to this page in the editor to replace it. This notice is visible to editors only."
+msgstr ""
+
+#. translators: 1: site name, 2: email address or link to the contact page.
+#: template-parts/legal.php:71
+#, php-format
+msgid "Questions about %1$s can be sent through %2$s."
+msgstr ""
+
+#: template-parts/newsletter.php:34
+msgid "Thank you. You are on the list."
+msgstr ""
+
+#: template-parts/newsletter.php:35
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: template-parts/newsletter.php:36
+msgid "Please wait a moment before trying again."
+msgstr ""
+
+#: template-parts/newsletter.php:49
+msgid "Email address"
+msgstr ""
+
+#: template-parts/newsletter.php:50
+msgid "you@example.com"
+msgstr ""
+
+#: template-parts/newsletter.php:55
+msgid "By subscribing you agree to receive occasional emails. Unsubscribe at any time."
+msgstr ""
+
+#: template-parts/newsletter.php:58
+msgid "Privacy policy"
+msgstr ""
+
+#: template-parts/post-nav.php:18
+msgid "More articles"
+msgstr ""
+
+#: template-parts/post-nav.php:23
+msgid "Previous article"
+msgstr ""
+
+#: template-parts/post-nav.php:31
+msgid "Next article"
+msgstr ""
+
+#: template-parts/related.php:20
+msgid "Keep reading"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Serif"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Sans"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: template-parts/legal.php
+msgid "the contact page"
+msgstr ""

@@ -7,19 +7,23 @@
 
 get_header();
 
-$kp_author = get_queried_object();
-$kp_bio    = ( $kp_author instanceof WP_User && $kp_author->description ) ? $kp_author->description : kp_opt( 'author_bio' );
+$nkora_author = get_queried_object();
+$nkora_bio    = ( $nkora_author instanceof WP_User ) ? nkora_user_bio( $nkora_author->ID ) : '';
 ?>
 <header class="page-header">
 	<div class="container">
-		<?php kp_breadcrumbs(); ?>
+		<?php nkora_breadcrumbs(); ?>
 		<div class="author-head">
-			<div class="author-head__avatar"><?php echo get_avatar( $kp_author instanceof WP_User ? $kp_author->ID : 0, 160, '', '' ); ?></div>
+			<div class="author-head__avatar"><?php nkora_user_avatar( $nkora_author instanceof WP_User ? $nkora_author->ID : 0, 160 ); ?></div>
 			<div>
 				<p class="eyebrow"><?php esc_html_e( 'Author', 'nkora' ); ?></p>
-				<h1 class="page-header__title"><?php echo esc_html( $kp_author instanceof WP_User ? $kp_author->display_name : '' ); ?></h1>
-				<p class="page-header__desc"><?php echo esc_html( $kp_bio ); ?></p>
-				<?php kp_social_links(); ?>
+				<h1 class="page-header__title"><?php echo esc_html( $nkora_author instanceof WP_User ? $nkora_author->display_name : '' ); ?></h1>
+				<?php if ( $nkora_bio ) : ?>
+					<p class="page-header__desc"><?php echo esc_html( $nkora_bio ); ?></p>
+				<?php endif; ?>
+				<?php if ( $nkora_author instanceof WP_User && nkora_is_owner( $nkora_author->ID ) ) : ?>
+					<?php nkora_social_links(); ?>
+				<?php endif; ?>
 			</div>
 		</div>
 	</div>
@@ -36,7 +40,7 @@ $kp_bio    = ( $kp_author instanceof WP_User && $kp_author->description ) ? $kp_
 				}
 				?>
 			</div>
-			<?php kp_pagination(); ?>
+			<?php nkora_pagination(); ?>
 		<?php else : ?>
 			<?php get_template_part( 'template-parts/content', 'none' ); ?>
 		<?php endif; ?>
