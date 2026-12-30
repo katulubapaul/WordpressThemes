@@ -1,10 +1,26 @@
-# Katuluba Paul: WordPress theme
+# Nkora: WordPress theme
 
-A minimalist, editorial blog theme for technology writing (cloud, security, AI, software). No plugins, page builders, external fonts, or JavaScript libraries are required.
+Nkora is a minimalist, editorial blog theme for technology writing (cloud, security, AI, software). No plugins, page builders, external fonts, or JavaScript libraries are required.
+
+## Screenshots
+
+| Homepage | Homepage (dark mode) |
+| --- | --- |
+| ![Homepage](docs/screenshots/home-desktop.png) | ![Homepage in dark mode](docs/screenshots/home-dark.png) |
+| **Article** | **Article reading view with table of contents** |
+| ![Article](docs/screenshots/article-desktop.png) | ![Article reading view](docs/screenshots/article-reading.png) |
+| **Category page** | **About page** |
+| ![Category](docs/screenshots/category-desktop.png) | ![About](docs/screenshots/about-desktop.png) |
+
+| Mobile homepage | Mobile menu | Mobile article |
+| --- | --- | --- |
+| ![Mobile home](docs/screenshots/home-mobile.png) | ![Mobile menu](docs/screenshots/menu-mobile.png) | ![Mobile article](docs/screenshots/article-mobile.png) |
+
+Full homepage: [docs/screenshots/home-desktop-full.png](docs/screenshots/home-desktop-full.png). The theme active in WordPress: [docs/screenshots/admin-themes.png](docs/screenshots/admin-themes.png). Sample photos are from picsum.photos and are not part of the theme.
 
 ## Install
 
-1. Zip the `katuluba-paul` folder (`zip -r katuluba-paul.zip katuluba-paul`).
+1. Zip the `nkora` folder (`zip -r nkora.zip nkora`).
 2. In WordPress go to **Appearance → Themes → Add New → Upload Theme**, upload the zip, and activate.
 
 Requires WordPress 6.0+ and PHP 7.4+.
@@ -22,7 +38,7 @@ Privacy Policy and Terms show starter text until you add content to those pages.
 
 ## Configure
 
-**Appearance → Customize → Katuluba Paul Theme**
+**Appearance → Customize → Nkora Theme**
 
 | Section | Controls |
 | --- | --- |
@@ -61,7 +77,7 @@ Responsive layouts, light/dark mode (remembered in the browser), sticky header, 
 ## Structure
 
 ```
-katuluba-paul/
+nkora/
   style.css, theme.json, functions.php
   header.php, footer.php, searchform.php, comments.php
   front-page.php, index.php (blog), archive.php, category.php, search.php,
