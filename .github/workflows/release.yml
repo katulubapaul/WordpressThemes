@@ -1,0 +1,49 @@
+# Builds the installable theme zip and attaches it to a GitHub release.
+# Runs when a release is published, or manually for an existing tag.
+name: Release package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach nkora.zip to, for example v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check the theme version matches the tag
+        run: |
+          version="$(sed -n 's/^Version:[[:space:]]*//p' nkora/style.css | tr -d '\r')"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::nkora/style.css has Version ${version}, but the release tag is ${TAG}."
+            exit 1
+          fi
+
+      - name: Build nkora.zip
+        run: scripts/build-zip.sh
+
+      - name: Check the package layout
+        run: |
+          unzip -Z1 dist/nkora.zip | grep -qx 'nkora/style.css'
+          if unzip -Z1 dist/nkora.zip | grep -v '^nkora/'; then
+            echo "::error::Every file must be inside the nkora/ folder."
+            exit 1
+          fi
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${TAG}" dist/nkora.zip --clobber --repo "${GITHUB_REPOSITORY}"

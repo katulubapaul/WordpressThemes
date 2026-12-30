@@ -557,7 +557,7 @@ No. It stores the colour-mode choice in the visitor's browser (local storage). W
 
 ## Building a release
 
-Maintainers can package the theme with the included script:
+Maintainers can package the theme locally with the included script:
 
 ```bash
 scripts/build-zip.sh
@@ -567,9 +567,11 @@ It reads the version from `nkora/style.css` and writes `dist/nkora-<version>.zip
 
 To publish a new version:
 
-1. Update `Version` in `nkora/style.css` and `Stable tag` and the changelog in `nkora/readme.txt`.
-2. Run `scripts/build-zip.sh`.
-3. Create a GitHub release tagged `v<version>` and attach `dist/nkora.zip`. Always use that file name so the "latest" download link keeps working.
+1. Update `Version` in `nkora/style.css`, and `Stable tag` and the changelog in `nkora/readme.txt`. Merge the change into `main`.
+2. On GitHub, go to **Releases → Draft a new release**, create a tag named `v<version>` (for example `v1.1.0`) on `main`, and publish it.
+3. The **Release package** workflow (`.github/workflows/release.yml`) checks that the tag matches the theme version, builds the zip, and attaches it to the release as `nkora.zip`. Keeping that file name keeps the "latest" download link working.
+
+To attach the zip to an existing release again, run the workflow manually from the **Actions** tab and enter the tag.
 
 ---
 
