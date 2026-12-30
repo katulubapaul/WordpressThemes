@@ -13,7 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $nkora_type = isset( $args['type'] ) && 'terms' === $args['type'] ? 'terms' : 'privacy';
 $nkora_site = get_bloginfo( 'name' );
-$nkora_mail = nkora_contact_email();
+$nkora_mail = nkora_contact_email( false );
+$nkora_cpg  = get_page_by_path( 'contact' );
 $nkora_has  = '' !== trim( wp_strip_all_tags( get_the_content() ) );
 
 if ( 'privacy' === $nkora_type ) {
@@ -64,13 +65,25 @@ if ( 'privacy' === $nkora_type ) {
 					<h2><?php echo esc_html( $nkora_heading ); ?></h2>
 					<p><?php echo esc_html( $nkora_text ); ?></p>
 				<?php endforeach; ?>
-				<h2><?php esc_html_e( 'Contact', 'nkora' ); ?></h2>
-				<p>
-					<?php
-					/* translators: 1: site name, 2: email address. */
-					printf( esc_html__( 'Questions about %1$s can be sent to %2$s.', 'nkora' ), esc_html( $nkora_site ), '<a href="' . esc_url( 'mailto:' . antispambot( $nkora_mail ) ) . '">' . esc_html( antispambot( $nkora_mail ) ) . '</a>' );
-					?>
-				</p>
+				<?php
+				// Only a public contact email or contact page is shown, never the private admin email.
+				if ( $nkora_mail ) {
+					$nkora_reach = '<a href="' . esc_url( 'mailto:' . antispambot( $nkora_mail ) ) . '">' . esc_html( antispambot( $nkora_mail ) ) . '</a>';
+				} elseif ( $nkora_cpg && 'publish' === $nkora_cpg->post_status ) {
+					$nkora_reach = '<a href="' . esc_url( get_permalink( $nkora_cpg ) ) . '">' . esc_html__( 'the contact page', 'nkora' ) . '</a>';
+				} else {
+					$nkora_reach = '';
+				}
+				?>
+				<?php if ( $nkora_reach ) : ?>
+					<h2><?php esc_html_e( 'Contact', 'nkora' ); ?></h2>
+					<p>
+						<?php
+						/* translators: 1: site name, 2: email address or link to the contact page. */
+						printf( esc_html__( 'Questions about %1$s can be sent through %2$s.', 'nkora' ), esc_html( $nkora_site ), $nkora_reach ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above.
+						?>
+					</p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>

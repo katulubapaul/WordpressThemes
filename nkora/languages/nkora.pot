@@ -990,10 +990,10 @@ msgstr ""
 msgid "Add content to this page in the editor to replace it. This notice is visible to editors only."
 msgstr ""
 
-#. translators: 1: site name, 2: email address.
+#. translators: 1: site name, 2: email address or link to the contact page.
 #: template-parts/legal.php:71
 #, php-format
-msgid "Questions about %1$s can be sent to %2$s."
+msgid "Questions about %1$s can be sent through %2$s."
 msgstr ""
 
 #: template-parts/newsletter.php:34
@@ -1103,4 +1103,8 @@ msgstr ""
 #: theme.json
 msgctxt "Font size name"
 msgid "Extra large"
+msgstr ""
+
+#: template-parts/legal.php
+msgid "the contact page"
 msgstr ""
