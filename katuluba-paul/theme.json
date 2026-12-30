@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": false,
+    "layout": { "contentSize": "720px", "wideSize": "1100px" },
+    "color": {
+      "custom": true,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "gradients": [],
+      "palette": [
+        { "slug": "ink", "name": "Ink", "color": "var(--kp-text)" },
+        { "slug": "muted", "name": "Muted", "color": "var(--kp-muted)" },
+        { "slug": "background", "name": "Background", "color": "var(--kp-bg)" },
+        { "slug": "surface", "name": "Surface", "color": "var(--kp-surface-2)" },
+        { "slug": "border", "name": "Border", "color": "var(--kp-border)" },
+        { "slug": "accent", "name": "Accent", "color": "var(--kp-accent)" }
+      ]
+    },
+    "typography": {
+      "customFontSize": true,
+      "fontFamilies": [
+        { "slug": "serif", "name": "Serif", "fontFamily": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, 'Iowan Old Style', Georgia, serif" },
+        { "slug": "sans", "name": "Sans", "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" },
+        { "slug": "mono", "name": "Monospace", "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "0.875rem" },
+        { "slug": "normal", "name": "Normal", "size": "1.1875rem" },
+        { "slug": "large", "name": "Large", "size": "1.5rem" },
+        { "slug": "x-large", "name": "Extra large", "size": "2rem" }
+      ]
+    }
+  }
+}
