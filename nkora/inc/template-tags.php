@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string
  */
-function kp_blog_url() {
+function nkora_blog_url() {
 	$page_id = (int) get_option( 'page_for_posts' );
 	if ( $page_id && 'page' === get_option( 'show_on_front' ) ) {
 		return get_permalink( $page_id );
@@ -27,7 +27,7 @@ function kp_blog_url() {
  *
  * @return string
  */
-function kp_blog_title() {
+function nkora_blog_title() {
 	$page_id = (int) get_option( 'page_for_posts' );
 	if ( $page_id && 'page' === get_option( 'show_on_front' ) ) {
 		return get_the_title( $page_id );
@@ -41,7 +41,7 @@ function kp_blog_title() {
  * @param int|WP_Post|null $post Post.
  * @return int
  */
-function kp_reading_time( $post = null ) {
+function nkora_reading_time( $post = null ) {
 	$post = get_post( $post );
 	if ( ! $post ) {
 		return 1;
@@ -58,9 +58,9 @@ function kp_reading_time( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return string
  */
-function kp_reading_time_label( $post = null ) {
+function nkora_reading_time_label( $post = null ) {
 	/* translators: %d: minutes. */
-	return sprintf( _n( '%d min read', '%d min read', kp_reading_time( $post ), 'nkora' ), kp_reading_time( $post ) );
+	return sprintf( _n( '%d min read', '%d min read', nkora_reading_time( $post ), 'nkora' ), nkora_reading_time( $post ) );
 }
 
 /**
@@ -69,7 +69,7 @@ function kp_reading_time_label( $post = null ) {
  * @param int|WP_Post|null $post Post.
  * @return WP_Term|null
  */
-function kp_primary_category( $post = null ) {
+function nkora_primary_category( $post = null ) {
 	$post = get_post( $post );
 	if ( ! $post ) {
 		return null;
@@ -93,8 +93,8 @@ function kp_primary_category( $post = null ) {
  *
  * @param bool $link Whether the label links to the archive.
  */
-function kp_category_label( $link = true ) {
-	$cat = kp_primary_category();
+function nkora_category_label( $link = true ) {
+	$cat = nkora_primary_category();
 	if ( ! $cat ) {
 		return;
 	}
@@ -114,7 +114,7 @@ function kp_category_label( $link = true ) {
  *
  * @param array $args Options: author (bool), updated (bool).
  */
-function kp_entry_meta( $args = array() ) {
+function nkora_entry_meta( $args = array() ) {
 	$args = wp_parse_args(
 		$args,
 		array(
@@ -145,7 +145,7 @@ function kp_entry_meta( $args = array() ) {
 	}
 	printf(
 		'<span class="meta__item">%s</span>',
-		esc_html( kp_reading_time_label() )
+		esc_html( nkora_reading_time_label() )
 	);
 	echo '</div>';
 }
@@ -157,15 +157,15 @@ function kp_entry_meta( $args = array() ) {
  * @param string $class Extra class.
  * @return string
  */
-function kp_placeholder( $seed = 0, $class = '' ) {
+function nkora_placeholder( $seed = 0, $class = '' ) {
 	$s  = abs( (int) $seed );
 	$cx = 120 + ( $s * 97 ) % 560;
 	$cy = 80 + ( $s * 53 ) % 340;
 	$r  = 90 + ( $s * 31 ) % 90;
 
-	$svg  = '<svg class="kp-ph ' . esc_attr( $class ) . '" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
-	$svg .= '<rect class="kp-ph__bg" width="800" height="500"/>';
-	$svg .= '<g class="kp-ph__lines" fill="none" stroke-width="1.5">';
+	$svg  = '<svg class="nkora-ph ' . esc_attr( $class ) . '" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
+	$svg .= '<rect class="nkora-ph__bg" width="800" height="500"/>';
+	$svg .= '<g class="nkora-ph__lines" fill="none" stroke-width="1.5">';
 	for ( $i = 1; $i <= 6; $i++ ) {
 		$svg .= '<circle cx="' . (int) $cx . '" cy="' . (int) $cy . '" r="' . (int) ( $r + $i * 38 ) . '" opacity="' . esc_attr( number_format( 0.7 - $i * 0.09, 2, '.', '' ) ) . '"/>';
 	}
@@ -174,7 +174,7 @@ function kp_placeholder( $seed = 0, $class = '' ) {
 		$svg .= '<path d="M0 ' . (int) $y . 'H800" opacity="0.18"/>';
 	}
 	$svg .= '</g>';
-	$svg .= '<circle class="kp-ph__dot" cx="' . (int) $cx . '" cy="' . (int) $cy . '" r="7"/>';
+	$svg .= '<circle class="nkora-ph__dot" cx="' . (int) $cx . '" cy="' . (int) $cy . '" r="7"/>';
 	$svg .= '</svg>';
 
 	return $svg;
@@ -186,9 +186,9 @@ function kp_placeholder( $seed = 0, $class = '' ) {
  * @param string $size    Image size.
  * @param bool   $eager   Load eagerly (above-the-fold images).
  */
-function kp_post_image( $size = 'kp-card', $eager = false ) {
+function nkora_post_image( $size = 'nkora-card', $eager = false ) {
 	if ( has_post_thumbnail() ) {
-		$attr = array( 'class' => 'kp-img' );
+		$attr = array( 'class' => 'nkora-img' );
 		if ( $eager ) {
 			$attr['loading']       = 'eager';
 			$attr['fetchpriority'] = 'high';
@@ -197,7 +197,7 @@ function kp_post_image( $size = 'kp-card', $eager = false ) {
 		the_post_thumbnail( $size, $attr );
 		return;
 	}
-	echo kp_placeholder( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the function.
+	echo nkora_placeholder( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the function.
 }
 
 /**
@@ -205,7 +205,7 @@ function kp_post_image( $size = 'kp-card', $eager = false ) {
  *
  * @return string
  */
-function kp_format_label() {
+function nkora_format_label() {
 	$format = get_post_format();
 	if ( ! $format || 'standard' === $format ) {
 		return '';
@@ -219,7 +219,7 @@ function kp_format_label() {
  * @param array $args get_categories() args.
  * @return WP_Term[]
  */
-function kp_get_categories( $args = array() ) {
+function nkora_get_categories( $args = array() ) {
 	$args = wp_parse_args(
 		$args,
 		array(
@@ -246,8 +246,8 @@ function kp_get_categories( $args = array() ) {
 /**
  * Print category filter pills.
  */
-function kp_category_filter() {
-	$cats = kp_get_categories();
+function nkora_category_filter() {
+	$cats = nkora_get_categories();
 	if ( empty( $cats ) ) {
 		return;
 	}
@@ -256,7 +256,7 @@ function kp_category_filter() {
 	printf(
 		'<li><a class="pill%s" href="%s"%s>%s</a></li>',
 		$all_active ? ' is-active' : '',
-		esc_url( kp_blog_url() ),
+		esc_url( nkora_blog_url() ),
 		$all_active ? ' aria-current="page"' : '',
 		esc_html__( 'All', 'nkora' )
 	);
@@ -278,7 +278,7 @@ function kp_category_filter() {
  *
  * @param WP_Query|null $query Query.
  */
-function kp_pagination( $query = null ) {
+function nkora_pagination( $query = null ) {
 	global $wp_query;
 	$q = $query ? $query : $wp_query;
 	if ( ! $q || $q->max_num_pages < 2 ) {
@@ -292,8 +292,8 @@ function kp_pagination( $query = null ) {
 			'mid_size'  => 1,
 			'end_size'  => 1,
 			'type'      => 'array',
-			'prev_text' => kp_icon( 'arrow-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous page', 'nkora' ) . '</span>',
-			'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next page', 'nkora' ) . '</span>' . kp_icon( 'arrow-right' ),
+			'prev_text' => nkora_icon( 'arrow-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous page', 'nkora' ) . '</span>',
+			'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next page', 'nkora' ) . '</span>' . nkora_icon( 'arrow-right' ),
 		)
 	);
 	if ( empty( $links ) ) {
@@ -311,7 +311,7 @@ function kp_pagination( $query = null ) {
  *
  * @return array<int,array{0:string,1:string}>
  */
-function kp_breadcrumb_items() {
+function nkora_breadcrumb_items() {
 	if ( is_front_page() ) {
 		return array();
 	}
@@ -322,12 +322,12 @@ function kp_breadcrumb_items() {
 	$blog_is_page = (int) get_option( 'page_for_posts' ) && 'page' === get_option( 'show_on_front' );
 
 	if ( is_home() ) {
-		$items[] = array( kp_blog_title(), '' );
+		$items[] = array( nkora_blog_title(), '' );
 	} elseif ( is_singular( 'post' ) ) {
 		if ( $blog_is_page ) {
-			$items[] = array( kp_blog_title(), kp_blog_url() );
+			$items[] = array( nkora_blog_title(), nkora_blog_url() );
 		}
-		$cat = kp_primary_category();
+		$cat = nkora_primary_category();
 		if ( $cat ) {
 			$items[] = array( $cat->name, get_category_link( $cat ) );
 		}
@@ -340,7 +340,7 @@ function kp_breadcrumb_items() {
 		$items[] = array( get_the_title( get_queried_object_id() ), '' );
 	} elseif ( is_category() ) {
 		if ( $blog_is_page ) {
-			$items[] = array( kp_blog_title(), kp_blog_url() );
+			$items[] = array( nkora_blog_title(), nkora_blog_url() );
 		}
 		$term = get_queried_object();
 		if ( $term instanceof WP_Term ) {
@@ -359,7 +359,7 @@ function kp_breadcrumb_items() {
 		$items[] = array( __( 'Page not found', 'nkora' ), '' );
 	} else {
 		if ( $blog_is_page ) {
-			$items[] = array( kp_blog_title(), kp_blog_url() );
+			$items[] = array( nkora_blog_title(), nkora_blog_url() );
 		}
 		$items[] = array( wp_strip_all_tags( get_the_archive_title() ), '' );
 	}
@@ -370,8 +370,8 @@ function kp_breadcrumb_items() {
 /**
  * Print breadcrumb navigation.
  */
-function kp_breadcrumbs() {
-	$items = kp_breadcrumb_items();
+function nkora_breadcrumbs() {
+	$items = nkora_breadcrumb_items();
 	if ( count( $items ) < 2 ) {
 		return;
 	}
@@ -392,10 +392,10 @@ function kp_breadcrumbs() {
  *
  * @param string $class Extra class for the list.
  */
-function kp_social_links( $class = '' ) {
+function nkora_social_links( $class = '' ) {
 	$out = '';
-	foreach ( kp_social_networks() as $key => $label ) {
-		$url = kp_opt( 'social_' . $key );
+	foreach ( nkora_social_networks() as $key => $label ) {
+		$url = nkora_opt( 'social_' . $key );
 		if ( ! $url ) {
 			continue;
 		}
@@ -403,16 +403,16 @@ function kp_social_links( $class = '' ) {
 			'<li><a class="icon-link" href="%s" rel="me noopener" target="_blank"><span class="screen-reader-text">%s</span>%s</a></li>',
 			esc_url( $url ),
 			esc_html( $label ),
-			kp_icon( $key )
+			nkora_icon( $key )
 		);
 	}
-	$email = kp_contact_email( false );
+	$email = nkora_contact_email( false );
 	if ( $email ) {
 		$out .= sprintf(
 			'<li><a class="icon-link" href="%s"><span class="screen-reader-text">%s</span>%s</a></li>',
 			esc_url( 'mailto:' . antispambot( $email ) ),
 			esc_html__( 'Email', 'nkora' ),
-			kp_icon( 'mail' )
+			nkora_icon( 'mail' )
 		);
 	}
 	if ( '' === $out ) {
@@ -427,8 +427,8 @@ function kp_social_links( $class = '' ) {
  * @param bool $fallback Use admin email when none is configured.
  * @return string
  */
-function kp_contact_email( $fallback = true ) {
-	$email = sanitize_email( kp_opt( 'contact_email' ) );
+function nkora_contact_email( $fallback = true ) {
+	$email = sanitize_email( nkora_opt( 'contact_email' ) );
 	if ( ! $email && $fallback ) {
 		$email = (string) get_option( 'admin_email' );
 	}
@@ -440,7 +440,7 @@ function kp_contact_email( $fallback = true ) {
  *
  * @param string $context Extra class.
  */
-function kp_share_links( $context = '' ) {
+function nkora_share_links( $context = '' ) {
 	$url   = rawurlencode( get_permalink() );
 	$title = rawurlencode( wp_strip_all_tags( get_the_title() ) );
 
@@ -461,14 +461,14 @@ function kp_share_links( $context = '' ) {
 			$is_mail ? '' : ' target="_blank" rel="noopener noreferrer"',
 			/* translators: %s: network name. */
 			esc_html( sprintf( __( 'Share on %s', 'nkora' ), $net[0] ) ),
-			kp_icon( $key ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
+			nkora_icon( $key ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 		);
 	}
 	printf(
 		'<li><button type="button" class="icon-link" data-copy-link="%s"><span class="screen-reader-text">%s</span>%s</button></li>',
 		esc_url( get_permalink() ),
 		esc_html__( 'Copy link', 'nkora' ),
-		kp_icon( 'link' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
+		nkora_icon( 'link' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 	);
 	echo '</ul><span class="share__status" role="status" aria-live="polite"></span></div>';
 }
@@ -479,7 +479,7 @@ function kp_share_links( $context = '' ) {
  * @param int $count Number of posts.
  * @return WP_Query
  */
-function kp_related_query( $count = 3 ) {
+function nkora_related_query( $count = 3 ) {
 	$post_id = get_the_ID();
 	$default = (int) get_option( 'default_category' );
 	$cat_ids = array_values( array_diff( wp_get_post_categories( $post_id ), array( $default ) ) );
@@ -523,13 +523,13 @@ function kp_related_query( $count = 3 ) {
  * @param int $exclude Post ID to exclude.
  * @return WP_Query
  */
-function kp_picks_query( $count = 4, $exclude = 0 ) {
+function nkora_picks_query( $count = 4, $exclude = 0 ) {
 	$args = array(
 		'post_type'           => 'post',
 		'posts_per_page'      => $count,
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
-		'meta_key'            => '_kp_editors_pick', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		'meta_key'            => '_nkora_editors_pick', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 		'meta_value'          => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 	);
 	if ( $exclude ) {
@@ -543,7 +543,7 @@ function kp_picks_query( $count = 4, $exclude = 0 ) {
  *
  * @return string
  */
-function kp_archive_description() {
+function nkora_archive_description() {
 	$desc = get_the_archive_description();
 	return $desc ? $desc : '';
 }

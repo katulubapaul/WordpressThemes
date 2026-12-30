@@ -7,15 +7,14 @@
 
 get_header();
 
-if ( is_home() && ! is_front_page() ) {
-	$kp_title = kp_blog_title();
-	$kp_desc  = __( 'Essays, tutorials, and research notes on cloud, security, and AI.', 'nkora' );
-} elseif ( is_home() ) {
-	$kp_title = __( 'Articles', 'nkora' );
-	$kp_desc  = __( 'Essays, tutorials, and research notes on cloud, security, and AI.', 'nkora' );
+if ( is_home() ) {
+	// The posts page's excerpt is used as the intro; the site tagline is the fallback.
+	$nkora_blog_id = (int) get_option( 'page_for_posts' );
+	$nkora_title   = nkora_blog_title();
+	$nkora_desc    = ( $nkora_blog_id && has_excerpt( $nkora_blog_id ) ) ? get_the_excerpt( $nkora_blog_id ) : get_bloginfo( 'description' );
 } else {
-	$kp_title = get_the_archive_title();
-	$kp_desc  = get_the_archive_description();
+	$nkora_title = get_the_archive_title();
+	$nkora_desc  = get_the_archive_description();
 }
 
 get_template_part(
@@ -23,8 +22,8 @@ get_template_part(
 	null,
 	array(
 		'eyebrow'     => __( 'Writing', 'nkora' ),
-		'title'       => $kp_title,
-		'description' => $kp_desc,
+		'title'       => $nkora_title,
+		'description' => $nkora_desc,
 		'filter'      => true,
 	)
 );
@@ -41,7 +40,7 @@ get_template_part(
 				}
 				?>
 			</div>
-			<?php kp_pagination(); ?>
+			<?php nkora_pagination(); ?>
 		<?php else : ?>
 			<?php get_template_part( 'template-parts/content', 'none' ); ?>
 		<?php endif; ?>

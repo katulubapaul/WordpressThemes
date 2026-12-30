@@ -15,7 +15,7 @@ get_header();
 		<?php get_search_form(); ?>
 		<p class="not-found__actions">
 			<a class="btn" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to home', 'nkora' ); ?></a>
-			<a class="btn btn--ghost" href="<?php echo esc_url( kp_blog_url() ); ?>"><?php esc_html_e( 'Browse articles', 'nkora' ); ?></a>
+			<a class="btn btn--ghost" href="<?php echo esc_url( nkora_blog_url() ); ?>"><?php esc_html_e( 'Browse articles', 'nkora' ); ?></a>
 		</p>
 	</div>
 </section>

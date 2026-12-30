@@ -13,7 +13,7 @@ while ( have_posts() ) :
 	<article <?php post_class( 'page-article' ); ?> id="post-<?php the_ID(); ?>">
 		<header class="page-header">
 			<div class="container container--narrowish">
-				<?php kp_breadcrumbs(); ?>
+				<?php nkora_breadcrumbs(); ?>
 				<h1 class="page-header__title"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
 					<p class="page-header__desc"><?php echo esc_html( get_the_excerpt() ); ?></p>
@@ -22,7 +22,7 @@ while ( have_posts() ) :
 		</header>
 		<?php if ( has_post_thumbnail() ) : ?>
 			<figure class="article__media container container--narrowish">
-				<?php the_post_thumbnail( 'kp-hero', array( 'class' => 'kp-img' ) ); ?>
+				<?php the_post_thumbnail( 'nkora-hero', array( 'class' => 'nkora-img' ) ); ?>
 			</figure>
 		<?php endif; ?>
 		<div class="container container--narrow">

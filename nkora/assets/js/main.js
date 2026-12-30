@@ -5,7 +5,7 @@
 	'use strict';
 
 	var doc = document.documentElement;
-	var data = window.kpData || {};
+	var data = window.nkoraData || {};
 	var header = document.getElementById('masthead');
 
 	function $(sel, ctx) {
@@ -33,7 +33,7 @@
 			var next = currentTheme() === 'dark' ? 'light' : 'dark';
 			doc.setAttribute('data-theme', next);
 			doc.style.colorScheme = next;
-			try { localStorage.setItem('kp-theme', next); } catch (e) { /* storage unavailable */ }
+			try { localStorage.setItem('nkora-theme', next); } catch (e) { /* storage unavailable */ }
 			syncThemeButton();
 		});
 		syncThemeButton();

@@ -1,6 +1,6 @@
 <?php
 /**
- * Inline SVG icon set.
+ * Inline SVG icon set. Shapes based on Feather Icons (MIT License, https://feathericons.com).
  *
  * @package Nkora
  */
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $class Optional extra CSS class.
  * @return string
  */
-function kp_icon( $name, $class = '' ) {
+function nkora_icon( $name, $class = '' ) {
 	static $paths = null;
 
 	if ( null === $paths ) {
@@ -37,6 +37,7 @@ function kp_icon( $name, $class = '' ) {
 			'x'           => '<path d="M4 4l16 16M20 4 4 20"/>',
 			'youtube'     => '<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2C1 8.1 1 12 1 12s0 3.9.5 5.6a2.8 2.8 0 0 0 2 2C5.2 20 12 20 12 20s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2c.5-1.7.5-5.6.5-5.6s0-3.9-.5-5.6z"/><path d="m10 15 5-3-5-3z"/>',
 			'facebook'    => '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+			'instagram'   => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 			'whatsapp'    => '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>',
 			'clock'       => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 			'check'       => '<path d="m5 12 5 5 9-10"/>',
@@ -50,7 +51,7 @@ function kp_icon( $name, $class = '' ) {
 		return '';
 	}
 
-	$class = trim( 'kp-icon kp-icon--' . $name . ' ' . $class );
+	$class = trim( 'nkora-icon nkora-icon--' . $name . ' ' . $class );
 
 	return '<svg class="' . esc_attr( $class ) . '" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static, trusted markup.
 }

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array|null $items Items to store, or null to read.
  * @return array<int,array{level:int,id:string,text:string}>
  */
-function kp_toc_store( $items = null ) {
+function nkora_toc_store( $items = null ) {
 	static $store = array();
 	if ( null !== $items ) {
 		$store = $items;
@@ -29,7 +29,7 @@ function kp_toc_store( $items = null ) {
  * @param string $content Post content.
  * @return string
  */
-function kp_add_heading_anchors( $content ) {
+function nkora_add_heading_anchors( $content ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
@@ -69,17 +69,17 @@ function kp_add_heading_anchors( $content ) {
 		$content
 	);
 
-	kp_toc_store( $items );
+	nkora_toc_store( $items );
 	return (string) $content;
 }
-add_filter( 'the_content', 'kp_add_heading_anchors', 20 );
+add_filter( 'the_content', 'nkora_add_heading_anchors', 20 );
 
 /**
  * Render the article body so headings are known before the layout is printed.
  *
  * @return string
  */
-function kp_article_content() {
+function nkora_article_content() {
 	$content = apply_filters( 'the_content', get_the_content( null, false ) );
 	return str_replace( ']]>', ']]&gt;', $content );
 }
@@ -87,12 +87,12 @@ function kp_article_content() {
 /**
  * Print the table of contents when the article has enough headings.
  */
-function kp_render_toc() {
-	$items = kp_toc_store();
-	if ( '1' !== kp_opt( 'show_toc' ) || count( $items ) < 3 ) {
+function nkora_render_toc() {
+	$items = nkora_toc_store();
+	if ( '1' !== nkora_opt( 'show_toc' ) || count( $items ) < 3 ) {
 		return;
 	}
-	echo '<details class="toc" open><summary class="toc__title">' . kp_icon( 'list' ) . '<span>' . esc_html__( 'On this page', 'nkora' ) . '</span>' . kp_icon( 'chevron', 'toc__chev' ) . '</summary>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
+	echo '<details class="toc" open><summary class="toc__title">' . nkora_icon( 'list' ) . '<span>' . esc_html__( 'On this page', 'nkora' ) . '</span>' . nkora_icon( 'chevron', 'toc__chev' ) . '</summary>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 	echo '<nav aria-label="' . esc_attr__( 'Table of contents', 'nkora' ) . '"><ol class="toc__list">';
 	foreach ( $items as $item ) {
 		printf(

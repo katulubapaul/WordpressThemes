@@ -7,11 +7,11 @@
 
 get_header();
 
-$kp_photo     = (int) kp_opt( 'author_photo' );
-$kp_expertise = array_filter( array_map( 'trim', explode( "\n", kp_opt( 'author_expertise' ) ) ) );
-$kp_contact   = get_page_by_path( 'contact' );
+$nkora_photo     = (int) nkora_opt( 'author_photo' );
+$nkora_expertise = array_filter( array_map( 'trim', explode( "\n", nkora_opt( 'author_expertise' ) ) ) );
+$nkora_contact   = get_page_by_path( 'contact' );
 
-$kp_latest = new WP_Query(
+$nkora_latest = new WP_Query(
 	array(
 		'post_type'           => 'post',
 		'posts_per_page'      => 3,
@@ -25,27 +25,31 @@ while ( have_posts() ) :
 	?>
 	<header class="page-header about-head">
 		<div class="container">
-			<?php kp_breadcrumbs(); ?>
+			<?php nkora_breadcrumbs(); ?>
 			<div class="about-head__grid">
 				<div class="about-head__copy">
-					<p class="eyebrow"><?php echo esc_html( kp_opt( 'author_role' ) ); ?></p>
-					<h1 class="page-header__title"><?php echo esc_html( kp_opt( 'author_name' ) ); ?></h1>
-					<p class="about-head__bio"><?php echo esc_html( kp_opt( 'author_bio' ) ); ?></p>
+					<?php if ( nkora_author( 'role' ) ) : ?>
+						<p class="eyebrow"><?php echo esc_html( nkora_author( 'role' ) ); ?></p>
+					<?php endif; ?>
+					<h1 class="page-header__title"><?php echo esc_html( nkora_author( 'name' ) ); ?></h1>
+					<?php if ( nkora_author( 'bio' ) ) : ?>
+						<p class="about-head__bio"><?php echo esc_html( nkora_author( 'bio' ) ); ?></p>
+					<?php endif; ?>
 					<div class="about-head__actions">
-						<?php if ( $kp_contact && 'publish' === $kp_contact->post_status ) : ?>
-							<a class="btn" href="<?php echo esc_url( get_permalink( $kp_contact ) ); ?>"><?php esc_html_e( 'Get in touch', 'nkora' ); ?></a>
+						<?php if ( $nkora_contact && 'publish' === $nkora_contact->post_status ) : ?>
+							<a class="btn" href="<?php echo esc_url( get_permalink( $nkora_contact ) ); ?>"><?php esc_html_e( 'Get in touch', 'nkora' ); ?></a>
 						<?php endif; ?>
-						<?php kp_social_links(); ?>
+						<?php nkora_social_links(); ?>
 					</div>
 				</div>
 				<div class="about-head__photo">
 					<?php
-					if ( $kp_photo ) {
-						echo wp_get_attachment_image( $kp_photo, 'kp-card', false, array( 'class' => 'kp-img', 'alt' => kp_opt( 'author_name' ) ) );
+					if ( $nkora_photo ) {
+						echo wp_get_attachment_image( $nkora_photo, 'nkora-card', false, array( 'class' => 'nkora-img', 'alt' => nkora_author( 'name' ) ) );
 					} elseif ( has_post_thumbnail() ) {
-						the_post_thumbnail( 'kp-card', array( 'class' => 'kp-img' ) );
+						the_post_thumbnail( 'nkora-card', array( 'class' => 'nkora-img' ) );
 					} else {
-						echo kp_placeholder( 7 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo nkora_placeholder( 7 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					}
 					?>
 				</div>
@@ -53,15 +57,15 @@ while ( have_posts() ) :
 		</div>
 	</header>
 
-	<?php if ( $kp_expertise ) : ?>
+	<?php if ( $nkora_expertise ) : ?>
 		<section class="section section--alt" aria-labelledby="expertise-title">
 			<div class="container">
 				<div class="section__head">
 					<h2 class="section__title" id="expertise-title"><?php esc_html_e( 'Areas of expertise', 'nkora' ); ?></h2>
 				</div>
 				<ul class="expertise">
-					<?php foreach ( $kp_expertise as $kp_item ) : ?>
-						<li class="expertise__item"><?php echo kp_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $kp_item ); ?></span></li>
+					<?php foreach ( $nkora_expertise as $nkora_item ) : ?>
+						<li class="expertise__item"><?php echo nkora_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $nkora_item ); ?></span></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
@@ -77,17 +81,17 @@ while ( have_posts() ) :
 	<?php endif; ?>
 <?php endwhile; ?>
 
-<?php if ( $kp_latest->have_posts() ) : ?>
+<?php if ( $nkora_latest->have_posts() ) : ?>
 	<section class="section" aria-labelledby="about-latest">
 		<div class="container">
 			<div class="section__head">
 				<h2 class="section__title" id="about-latest"><?php esc_html_e( 'Latest articles', 'nkora' ); ?></h2>
-				<a class="link-arrow" href="<?php echo esc_url( kp_blog_url() ); ?>"><?php esc_html_e( 'All articles', 'nkora' ); ?> <?php echo kp_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<a class="link-arrow" href="<?php echo esc_url( nkora_blog_url() ); ?>"><?php esc_html_e( 'All articles', 'nkora' ); ?> <?php echo nkora_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 			</div>
 			<div class="grid grid--3">
 				<?php
-				while ( $kp_latest->have_posts() ) {
-					$kp_latest->the_post();
+				while ( $nkora_latest->have_posts() ) {
+					$nkora_latest->the_post();
 					get_template_part( 'template-parts/card' );
 				}
 				wp_reset_postdata();

@@ -18,14 +18,14 @@ get_template_part(
 	)
 );
 
-$kp_paged = max( 1, (int) get_query_var( 'paged' ) );
+$nkora_paged = max( 1, (int) get_query_var( 'paged' ) );
 ?>
 
 <section class="section section--tight">
 	<div class="container">
 		<?php if ( have_posts() ) : ?>
 			<?php
-			if ( 1 === $kp_paged ) {
+			if ( 1 === $nkora_paged ) {
 				the_post();
 				get_template_part( 'template-parts/card', null, array( 'variant' => 'featured', 'eager' => true ) );
 			}
@@ -40,7 +40,7 @@ $kp_paged = max( 1, (int) get_query_var( 'paged' ) );
 					?>
 				</div>
 			<?php endif; ?>
-			<?php kp_pagination(); ?>
+			<?php nkora_pagination(); ?>
 		<?php else : ?>
 			<?php get_template_part( 'template-parts/content', 'none' ); ?>
 		<?php endif; ?>
